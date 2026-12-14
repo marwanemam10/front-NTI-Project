@@ -1,4 +1,4 @@
-# VoxGuard AI — Call Quality Monitoring Dashboard (Frontend Demo)
+# RAQEEB (رقيب) — Call Quality Monitoring Dashboard (Frontend Demo)
 
 An interactive enterprise SaaS frontend demo for an AI-powered Call Quality Monitoring and Analysis Platform, built with **React 18+**, **Vite**, **TypeScript**, **Tailwind CSS**, **Recharts**, **Lucide React**, **date-fns**, and **jsPDF**.
 
@@ -10,7 +10,7 @@ An interactive enterprise SaaS frontend demo for an AI-powered Call Quality Moni
 
 There is a single authorized user role (**ADMIN**):
 
-- **Email:** `admin@voxguard.ai`
+- **Email:** `admin@raqeeb.ai`
 - **Password:** `Admin@2026!`
 
 *(You can also click **"Use Demo Credentials"** on the Login page to auto-fill the form.)*

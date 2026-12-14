@@ -69,7 +69,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               {!isCompact && (
                 <div className="min-w-0">
                   <span className="block truncate text-sm font-bold tracking-tight text-[var(--text-950)]">
-                    VoxGuard AI
+                    RAQEEB (رقيب)
                   </span>
                   <span className="block truncate text-[11px] font-medium text-[var(--text-500)]">
                     Call Quality Ops

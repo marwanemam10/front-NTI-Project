@@ -102,7 +102,7 @@ export const LoginPage: React.FC = () => {
             <ShieldCheck className="h-6 w-6 text-white" />
           </div>
           <div>
-            <span className="block text-xl font-bold tracking-tight">VoxGuard AI</span>
+            <span className="block text-xl font-bold tracking-tight">RAQEEB (رقيب)</span>
             <span className="block text-xs text-white/75">
               Enterprise Call Quality Monitoring
             </span>
@@ -165,7 +165,7 @@ export const LoginPage: React.FC = () => {
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
-              <span className="block text-lg font-bold text-[var(--text-950)]">VoxGuard AI</span>
+              <span className="block text-lg font-bold text-[var(--text-950)]">RAQEEB (رقيب)</span>
               <span className="block text-xs text-[var(--text-500)]">
                 Call Quality Monitoring Platform
               </span>
@@ -217,7 +217,7 @@ export const LoginPage: React.FC = () => {
                       setEmail(e.target.value);
                       if (fieldErrors.email) setFieldErrors((f) => ({ ...f, email: undefined }));
                     }}
-                    placeholder="admin@voxguard.ai"
+                    placeholder="admin@raqeeb.ai"
                     className={`w-full rounded-xl border bg-[var(--surface-page)] py-2.5 pl-10 pr-3 text-sm text-[var(--text-950)] placeholder:text-[var(--text-400)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-500)]/30 ${
                       fieldErrors.email
                         ? 'border-rose-500'

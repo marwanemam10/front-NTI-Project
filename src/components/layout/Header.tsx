@@ -54,7 +54,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu, onLogout }) =>
   const profileRef = useRef<HTMLDivElement>(null);
 
   const meta = ROUTE_META[location.pathname] ?? {
-    title: 'VoxGuard AI',
+    title: 'RAQEEB (رقيب)',
     breadcrumb: 'Admin Console',
   };
 

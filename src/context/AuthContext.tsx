@@ -16,10 +16,10 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
-const AUTH_STORAGE_KEY = 'voxguard_admin_session';
+const AUTH_STORAGE_KEY = 'raqeeb_admin_session';
 
 export const DEMO_ADMIN_CREDENTIALS = {
-  email: 'admin@voxguard.ai',
+  email: 'admin@raqeeb.ai',
   password: 'Admin@2026!',
 };
 

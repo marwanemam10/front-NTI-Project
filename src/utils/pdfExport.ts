@@ -14,7 +14,7 @@ export function exportMonthlyReportPdf(report: MonthlyReport): void {
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(18);
   doc.setFont('helvetica', 'bold');
-  doc.text('VoxGuard AI — Monthly Quality Control Report', 40, 36);
+  doc.text('RAQEEB (رقيب) — Monthly Quality Control Report', 40, 36);
 
   doc.setFontSize(10);
   doc.setFont('helvetica', 'normal');
@@ -111,7 +111,7 @@ export function exportMonthlyReportPdf(report: MonthlyReport): void {
     y += lines.length * 14 + 4;
   });
 
-  doc.save(`VoxGuard-Monthly-Report-${report.monthKey}.pdf`);
+  doc.save(`RAQEEB-Monthly-Report-${report.monthKey}.pdf`);
 }
 
 export function exportWeeklyEmployeePdf(report: WeeklyEmployeeReport): void {
@@ -124,7 +124,7 @@ export function exportWeeklyEmployeePdf(report: WeeklyEmployeeReport): void {
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(18);
   doc.setFont('helvetica', 'bold');
-  doc.text('VoxGuard AI — Weekly Employee Performance Report', 40, 36);
+  doc.text('RAQEEB (رقيب) — Weekly Employee Performance Report', 40, 36);
 
   doc.setFontSize(10);
   doc.setFont('helvetica', 'normal');
@@ -213,5 +213,5 @@ export function exportWeeklyEmployeePdf(report: WeeklyEmployeeReport): void {
     y += lines.length * 14 + 3;
   });
 
-  doc.save(`VoxGuard-Weekly-${report.employeeId}-${report.weekStart}.pdf`);
+  doc.save(`RAQEEB-Weekly-${report.employeeId}-${report.weekStart}.pdf`);
 }

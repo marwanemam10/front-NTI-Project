@@ -121,11 +121,11 @@ export const OverviewPage: React.FC = () => {
   const distributionData = useMemo(() => {
     const completed = calls.filter((c) => c.status === 'Completed' && c.score !== null);
     const ranges = [
-      { name: '90–100%', min: 90, max: 100, color: '#10b981' },
+      { name: '90–100%', min: 90, max: 100, color: '#4f3498' },
       { name: '80–89%', min: 80, max: 89, color: '#6241be' },
       { name: '70–79%', min: 70, max: 79, color: '#8267cb' },
-      { name: '50–69%', min: 50, max: 69, color: '#f59e0b' },
-      { name: 'Below 50%', min: 0, max: 49, color: '#ef4444' },
+      { name: '50–69%', min: 50, max: 69, color: '#a18dd8' },
+      { name: 'Below 50%', min: 0, max: 49, color: '#c0b3e5' },
     ];
     return ranges.map((r) => ({
       name: r.name,

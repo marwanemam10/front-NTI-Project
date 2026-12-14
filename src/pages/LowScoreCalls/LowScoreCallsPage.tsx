@@ -66,6 +66,10 @@ export const LowScoreCallsPage: React.FC = () => {
 
   const filteredCalls = useMemo(() => {
     return lowScoreCalls.filter((c) => {
+      const currentReviewStatus = c.reviewStatus ?? 'Pending Review';
+      if (currentReviewStatus === 'Reviewed') {
+        return false;
+      }
       if (callIdQuery.trim() && !c.id.toLowerCase().includes(callIdQuery.trim().toLowerCase())) {
         return false;
       }
@@ -131,11 +135,20 @@ export const LowScoreCallsPage: React.FC = () => {
 
   const handleStatusChange = (callId: string, nextStatus: LowScoreReviewStatus) => {
     updateCallReviewStatus(callId, nextStatus);
-    addToast({
-      title: 'Review Status Updated',
-      description: `${callId} marked as "${nextStatus}".`,
-      type: 'success',
-    });
+    if (nextStatus === 'Reviewed') {
+      setSelectedCallId(null);
+      addToast({
+        title: 'Call Reviewed',
+        description: `${callId} marked as "Reviewed" and removed from the QC queue.`,
+        type: 'success',
+      });
+    } else {
+      addToast({
+        title: 'Review Status Updated',
+        description: `${callId} marked as "${nextStatus}".`,
+        type: 'success',
+      });
+    }
   };
 
   return (
@@ -275,7 +288,7 @@ export const LowScoreCallsPage: React.FC = () => {
             className="w-full rounded-xl border border-[var(--border-default)] bg-[var(--surface-page)] px-3 py-2 text-xs text-[var(--text-900)] focus:border-[var(--primary-500)] focus:outline-none"
           >
             <option value="all">All Review Statuses</option>
-            {REVIEW_STATUSES.map((st) => (
+            {REVIEW_STATUSES.filter((st) => st !== 'Reviewed').map((st) => (
               <option key={st} value={st}>
                 {st}
               </option>
@@ -318,7 +331,7 @@ export const LowScoreCallsPage: React.FC = () => {
               Flagged Calls Below 50% ({filteredCalls.length})
             </h2>
             <p className="text-xs text-[var(--text-500)]">
-              Calls scoring 50% or higher are automatically excluded from this QC queue.
+              Calls scoring 50% or higher and reviewed calls are automatically excluded from this QC queue.
             </p>
           </div>
         </div>

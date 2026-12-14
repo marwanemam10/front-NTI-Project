@@ -121,11 +121,11 @@ export const OverviewPage: React.FC = () => {
   const distributionData = useMemo(() => {
     const completed = calls.filter((c) => c.status === 'Completed' && c.score !== null);
     const ranges = [
-      { name: '90–100%', min: 90, max: 100, color: '#4f3498' },
-      { name: '80–89%', min: 80, max: 89, color: '#6241be' },
-      { name: '70–79%', min: 70, max: 79, color: '#8267cb' },
-      { name: '50–69%', min: 50, max: 69, color: '#a18dd8' },
-      { name: 'Below 50%', min: 0, max: 49, color: '#c0b3e5' },
+      { name: '90–100%', min: 90, max: 100, color: 'url(#qdGrad0)' },
+      { name: '80–89%', min: 80, max: 89, color: 'url(#qdGrad1)' },
+      { name: '70–79%', min: 70, max: 79, color: 'url(#qdGrad2)' },
+      { name: '50–69%', min: 50, max: 69, color: 'url(#qdGrad3)' },
+      { name: 'Below 50%', min: 0, max: 49, color: 'url(#qdGrad4)' },
     ];
     return ranges.map((r) => ({
       name: r.name,
@@ -381,6 +381,28 @@ export const OverviewPage: React.FC = () => {
                 layout="vertical"
                 margin={{ top: 5, right: 16, left: 10, bottom: 5 }}
               >
+                <defs>
+                  <linearGradient id="qdGrad0" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor="#490af5" />
+                    <stop offset="100%" stopColor="#7751e1" />
+                  </linearGradient>
+                  <linearGradient id="qdGrad1" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor="#5525da" />
+                    <stop offset="100%" stopColor="#8267cb" />
+                  </linearGradient>
+                  <linearGradient id="qdGrad2" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor="#6241be" />
+                    <stop offset="100%" stopColor="#997ce9" />
+                  </linearGradient>
+                  <linearGradient id="qdGrad3" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor="#7751e1" />
+                    <stop offset="100%" stopColor="#b69dfb" />
+                  </linearGradient>
+                  <linearGradient id="qdGrad4" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor="#8a81b1" />
+                    <stop offset="100%" stopColor="#c5c0d8" />
+                  </linearGradient>
+                </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" horizontal={false} />
                 <XAxis
                   type="number"

@@ -63,6 +63,7 @@ export interface Call {
   status: AnalysisStatus;
   score: number | null; // 0-100 when Completed, null otherwise
   reviewStatus?: LowScoreReviewStatus; // used for calls < 50%
+  reviewComment?: string;
   processingDurationSeconds?: number;
 }
 

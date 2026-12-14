@@ -5,6 +5,7 @@ import { mockCalls } from '../data/mockCalls';
 interface AppDataContextValue {
   calls: Call[];
   updateCallReviewStatus: (callId: string, status: LowScoreReviewStatus) => void;
+  updateCallReviewComment: (callId: string, comment: string) => void;
   notifications: NotificationItem[];
   markAllNotificationsRead: () => void;
   markNotificationRead: (id: string) => void;
@@ -52,6 +53,12 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     );
   };
 
+  const updateCallReviewComment = (callId: string, reviewComment: string) => {
+    setCalls((prev) =>
+      prev.map((call) => (call.id === callId ? { ...call, reviewComment } : call))
+    );
+  };
+
   const markAllNotificationsRead = () => {
     setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
   };
@@ -65,6 +72,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
       value={{
         calls,
         updateCallReviewStatus,
+        updateCallReviewComment,
         notifications,
         markAllNotificationsRead,
         markNotificationRead,

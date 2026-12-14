@@ -1,9 +1,10 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
   ClipboardCheck,
   Filter,
+  MessageSquare,
   Search,
   Ticket as TicketIcon,
   X,
@@ -31,7 +32,7 @@ const CATEGORIES: CallCategory[] = [
 const REVIEW_STATUSES: LowScoreReviewStatus[] = ['Pending Review', 'Under Review', 'Reviewed'];
 
 export const LowScoreCallsPage: React.FC = () => {
-  const { calls, updateCallReviewStatus } = useAppData();
+  const { calls, updateCallReviewStatus, updateCallReviewComment } = useAppData();
   const { addToast } = useToast();
 
   const [callIdQuery, setCallIdQuery] = useState('');
@@ -42,6 +43,7 @@ export const LowScoreCallsPage: React.FC = () => {
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [reviewStatusFilter, setReviewStatusFilter] = useState('all');
   const [selectedCallId, setSelectedCallId] = useState<string | null>(null);
+  const [commentDraft, setCommentDraft] = useState('');
 
   // Strictly score < 50 (score === 50 is explicitly excluded)
   const lowScoreCalls = useMemo(() => {
@@ -133,7 +135,24 @@ export const LowScoreCallsPage: React.FC = () => {
 
   const selectedTicket = selectedCall ? getTicketByCallId(selectedCall.id) : undefined;
 
+  useEffect(() => {
+    setCommentDraft(selectedCall?.reviewComment ?? '');
+  }, [selectedCall?.id, selectedCall?.reviewComment]);
+
+  const handleSaveComment = () => {
+    if (!selectedCall) return;
+    updateCallReviewComment(selectedCall.id, commentDraft.trim());
+    addToast({
+      title: 'Comment Saved',
+      description: `Reviewer notes saved for ${selectedCall.id}.`,
+      type: 'success',
+    });
+  };
+
   const handleStatusChange = (callId: string, nextStatus: LowScoreReviewStatus) => {
+    if (selectedCall && commentDraft.trim() !== (selectedCall.reviewComment ?? '')) {
+      updateCallReviewComment(callId, commentDraft.trim());
+    }
     updateCallReviewStatus(callId, nextStatus);
     if (nextStatus === 'Reviewed') {
       setSelectedCallId(null);
@@ -521,6 +540,39 @@ export const LowScoreCallsPage: React.FC = () => {
                     </div>
                   </div>
                 )}
+              </div>
+
+              {/* Reviewer Comments Box */}
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-page)] p-4">
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <MessageSquare className="h-4 w-4 text-[var(--primary-500)]" />
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-600)]">
+                      Reviewer Comments
+                    </h3>
+                  </div>
+                  {selectedCall.reviewComment && (
+                    <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+                      Saved
+                    </span>
+                  )}
+                </div>
+                <textarea
+                  rows={3}
+                  value={commentDraft}
+                  onChange={(e) => setCommentDraft(e.target.value)}
+                  placeholder="Add quality control observations, coaching notes, or ticket discrepancy details..."
+                  className="w-full rounded-xl border border-[var(--border-default)] bg-[var(--surface-card)] p-3 text-xs text-[var(--text-900)] placeholder:text-[var(--text-400)] focus:border-[var(--primary-500)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-500)]/20"
+                />
+                <div className="mt-2.5 flex justify-end">
+                  <button
+                    type="button"
+                    onClick={handleSaveComment}
+                    className="rounded-xl border border-[var(--primary-300)] bg-[var(--primary-50)] px-3.5 py-1.5 text-xs font-semibold text-[var(--primary-700)] transition-colors hover:bg-[var(--primary-100)]"
+                  >
+                    Save Comment
+                  </button>
+                </div>
               </div>
 
               {/* E. Review Status Action */}

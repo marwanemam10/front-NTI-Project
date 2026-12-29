@@ -96,11 +96,11 @@ export const LoginPage: React.FC = () => {
           style={{ background: 'radial-gradient(circle, #340A0E 0%, transparent 70%)' }}
         />
 
-        <div className="relative z-10 flex items-center gap-3.5">
+        <div className="relative z-10 flex items-center gap-4">
           <img
             src="/raqeeb-logo.svg"
             alt="RAQEEB Logo"
-            className="h-14 w-auto rounded-xl bg-white/10 px-2.5 py-1.5 object-contain backdrop-blur-sm border border-white/20"
+            className="h-20 w-auto rounded-2xl bg-[#f2f2f2] px-4 py-2 object-contain shadow-lg border border-[#81815D]/40"
           />
           <div>
             <span className="block text-xl font-bold tracking-tight">RAQEEB (رقيب)</span>
@@ -165,7 +165,7 @@ export const LoginPage: React.FC = () => {
             <img
               src="/raqeeb-logo.svg"
               alt="RAQEEB Logo"
-              className="h-12 w-auto rounded-xl bg-[#020c45] px-2.5 py-1.5 object-contain"
+              className="h-14 w-auto rounded-xl bg-white px-3 py-1.5 object-contain border border-[var(--border-default)] shadow-xs"
             />
             <div>
               <span className="block text-lg font-bold text-[var(--text-950)]">RAQEEB (رقيب)</span>
@@ -184,7 +184,7 @@ export const LoginPage: React.FC = () => {
                 <img
                   src="/raqeeb-logo.svg"
                   alt="RAQEEB Logo"
-                  className="h-14 w-auto rounded-xl bg-[#020c45] px-3 py-1.5 object-contain shadow-xs"
+                  className="h-16 w-auto rounded-xl bg-[#f2f2f2] px-3.5 py-1.5 object-contain border border-[var(--border-subtle)] shadow-xs"
                 />
                 <span className="inline-block rounded-md bg-[var(--primary-50)] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--primary-700)] border border-[var(--accent-300)]/40">
                   Administrator Portal

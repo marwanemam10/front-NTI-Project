@@ -65,7 +65,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <img
                 src="/raqeeb-logo.svg"
                 alt="RAQEEB Logo"
-                className={`shrink-0 rounded-xl bg-[#f2f2f2] border border-[var(--border-subtle)] object-contain shadow-xs ${
+                className={`shrink-0 rounded-xl bg-white border border-[var(--border-subtle)] object-contain shadow-xs ${
                   isCompact ? 'h-9 w-9 p-0.5' : 'h-12 w-auto px-2 py-1'
                 }`}
               />

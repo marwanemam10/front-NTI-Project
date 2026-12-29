@@ -70,14 +70,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 }`}
               />
               {!isCompact && (
-                <div className="min-w-0">
-                  <span className="block truncate text-sm font-bold tracking-tight text-[var(--text-950)]">
-                    RAQEEB (رقيب)
-                  </span>
-                  <span className="block truncate text-[11px] font-medium text-[var(--text-500)]">
-                    Call Quality Ops
-                  </span>
-                </div>
+                <span className="min-w-0 truncate text-[11px] font-medium leading-tight text-[var(--text-500)]">
+                  Call Quality Ops
+                </span>
               )}
             </div>
 

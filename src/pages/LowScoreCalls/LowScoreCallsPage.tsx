@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -18,6 +18,7 @@ import { ReviewStatusBadge } from '../../components/common/StatusBadge';
 import { EmptyState } from '../../components/common/EmptyState';
 import { AudioPlayer } from '../../components/audio/AudioPlayer';
 import { formatCallDate, formatDuration, getScoreBadgeClasses } from '../../utils/formatters';
+import { useEscapeKey } from '../../hooks/useEscapeKey';
 
 const CATEGORIES: CallCategory[] = [
   'Card Dispute',
@@ -43,6 +44,8 @@ export const LowScoreCallsPage: React.FC = () => {
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [reviewStatusFilter, setReviewStatusFilter] = useState('all');
   const [selectedCallId, setSelectedCallId] = useState<string | null>(null);
+  const closeReview = useCallback(() => setSelectedCallId(null), []);
+  useEscapeKey(selectedCallId !== null, closeReview);
   const [commentDraft, setCommentDraft] = useState('');
 
   // Strictly score < 50 (score === 50 is explicitly excluded)
@@ -314,8 +317,8 @@ export const LowScoreCallsPage: React.FC = () => {
             ))}
           </select>
 
-          <div className="flex items-center gap-2 sm:col-span-2 lg:col-span-3">
-            <div className="flex flex-1 items-center gap-2">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:col-span-2 lg:col-span-3">
+            <div className="flex min-w-0 flex-1 items-center gap-2">
               <span className="text-[11px] font-medium text-[var(--text-500)] shrink-0">From</span>
               <input
                 type="date"
@@ -325,7 +328,7 @@ export const LowScoreCallsPage: React.FC = () => {
                 className="w-full rounded-xl border border-[var(--border-default)] bg-[var(--surface-page)] px-3 py-2 text-xs text-[var(--text-900)] focus:border-[var(--primary-500)] focus:outline-none"
               />
             </div>
-            <div className="flex flex-1 items-center gap-2">
+            <div className="flex min-w-0 flex-1 items-center gap-2">
               <span className="text-[11px] font-medium text-[var(--text-500)] shrink-0">To</span>
               <input
                 type="date"

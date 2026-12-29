@@ -4,6 +4,7 @@ import type { Call } from '../../types';
 import { AudioPlayer } from './AudioPlayer';
 import { formatCallDate, formatDuration } from '../../utils/formatters';
 import { AnalysisStatusBadge } from '../common/StatusBadge';
+import { useEscapeKey } from '../../hooks/useEscapeKey';
 
 interface AudioPlayerModalProps {
   call: Call | null;
@@ -11,6 +12,8 @@ interface AudioPlayerModalProps {
 }
 
 export const AudioPlayerModal: React.FC<AudioPlayerModalProps> = ({ call, onClose }) => {
+  useEscapeKey(call !== null, onClose);
+
   if (!call) return null;
 
   return (

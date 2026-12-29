@@ -20,6 +20,26 @@
   * {
     border-color: var(--border-subtle);
   }
+
+  /* Data tables: give cells breathing room so columns never touch. On
+     narrow screens keep cells on one line and let the .overflow-x-auto
+     wrapper scroll horizontally instead of squashing the columns. */
+  .overflow-x-auto > table th,
+  .overflow-x-auto > table td {
+    padding-right: 0.75rem;
+  }
+
+  @media (max-width: 767px) {
+    .overflow-x-auto > table th,
+    .overflow-x-auto > table td {
+      white-space: nowrap;
+    }
+  }
+
+  .overflow-x-auto > table th:last-child,
+  .overflow-x-auto > table td:last-child {
+    padding-right: 0;
+  }
 }
 
 /* Custom subtle scrollbars */

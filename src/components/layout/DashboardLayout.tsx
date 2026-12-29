@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { Outlet, useNavigate } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
 import { Header } from './Header';
@@ -6,6 +6,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useToast } from '../../context/ToastContext';
 import { X, Sun, Moon, Sliders } from 'lucide-react';
+import { useEscapeKey } from '../../hooks/useEscapeKey';
 
 export const DashboardLayout: React.FC = () => {
   const [collapsed, setCollapsed] = useState(false);
@@ -15,6 +16,8 @@ export const DashboardLayout: React.FC = () => {
   const { theme, setTheme } = useTheme();
   const { addToast } = useToast();
   const navigate = useNavigate();
+  const closeSettings = useCallback(() => setSettingsOpen(false), []);
+  useEscapeKey(settingsOpen, closeSettings);
 
   const handleLogout = () => {
     logout();

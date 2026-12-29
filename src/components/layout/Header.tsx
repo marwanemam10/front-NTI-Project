@@ -69,8 +69,18 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu, onLogout }) =>
         setProfileOpen(false);
       }
     };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setNotifOpen(false);
+        setProfileOpen(false);
+      }
+    };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   return (
@@ -94,9 +104,9 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu, onLogout }) =>
         </div>
       </div>
 
-      <div className="flex items-center gap-2 sm:gap-3">
+      <div className="flex shrink-0 items-center gap-2 sm:gap-3">
         {/* Current Date */}
-        <div className="hidden md:flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-page)] px-3 py-1.5 text-xs font-medium text-[var(--text-700)]">
+        <div className="hidden xl:flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-page)] px-3 py-1.5 text-xs font-medium text-[var(--text-700)]">
           <Calendar className="h-3.5 w-3.5 text-[var(--primary-500)]" />
           <span>{format(new Date(), 'EEE, MMM dd, yyyy')}</span>
         </div>
@@ -184,7 +194,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu, onLogout }) =>
             <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--primary-500)] text-xs font-semibold text-white">
               SJ
             </div>
-            <div className="hidden text-left sm:block">
+            <div className="hidden whitespace-nowrap text-left sm:block">
               <p className="text-xs font-semibold leading-none text-[var(--text-900)]">
                 {user?.name ?? 'Admin'}
               </p>

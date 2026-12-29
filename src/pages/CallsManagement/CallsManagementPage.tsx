@@ -177,8 +177,8 @@ export const CallsManagementPage: React.FC = () => {
             <option value="below-50">Below 50% (Low Score)</option>
           </select>
 
-          <div className="flex items-center gap-2 sm:col-span-2 lg:col-span-3">
-            <div className="flex flex-1 items-center gap-2">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:col-span-2 lg:col-span-3">
+            <div className="flex min-w-0 flex-1 items-center gap-2">
               <span className="text-[11px] font-medium text-[var(--text-500)] shrink-0">From</span>
               <input
                 type="date"
@@ -188,7 +188,7 @@ export const CallsManagementPage: React.FC = () => {
                 className="w-full rounded-xl border border-[var(--border-default)] bg-[var(--surface-page)] px-3 py-2 text-xs text-[var(--text-900)] focus:border-[var(--primary-500)] focus:outline-none"
               />
             </div>
-            <div className="flex flex-1 items-center gap-2">
+            <div className="flex min-w-0 flex-1 items-center gap-2">
               <span className="text-[11px] font-medium text-[var(--text-500)] shrink-0">To</span>
               <input
                 type="date"

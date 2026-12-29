@@ -307,12 +307,12 @@ export const OverviewPage: React.FC = () => {
               <AreaChart data={timeSeriesData} margin={{ top: 10, right: 12, left: -16, bottom: 0 }}>
                 <defs>
                   <linearGradient id="colorAnalyzed" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#6241be" stopOpacity={0.35} />
-                    <stop offset="95%" stopColor="#6241be" stopOpacity={0.02} />
+                    <stop offset="5%" stopColor="#020c45" stopOpacity={0.35} />
+                    <stop offset="95%" stopColor="#020c45" stopOpacity={0.02} />
                   </linearGradient>
                   <linearGradient id="colorPending" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#f59e0b" stopOpacity={0.3} />
-                    <stop offset="95%" stopColor="#f59e0b" stopOpacity={0.02} />
+                    <stop offset="5%" stopColor="#81815D" stopOpacity={0.35} />
+                    <stop offset="95%" stopColor="#81815D" stopOpacity={0.02} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" vertical={false} />
@@ -341,7 +341,7 @@ export const OverviewPage: React.FC = () => {
                   type="monotone"
                   dataKey="analyzed"
                   name="Analyzed Calls"
-                  stroke="#6241be"
+                  stroke="#020c45"
                   strokeWidth={2.2}
                   fillOpacity={1}
                   fill="url(#colorAnalyzed)"
@@ -350,7 +350,7 @@ export const OverviewPage: React.FC = () => {
                   type="monotone"
                   dataKey="pending"
                   name="Pending / Processing"
-                  stroke="#f59e0b"
+                  stroke="#81815D"
                   strokeWidth={2}
                   fillOpacity={1}
                   fill="url(#colorPending)"
@@ -383,24 +383,24 @@ export const OverviewPage: React.FC = () => {
               >
                 <defs>
                   <linearGradient id="qdGrad0" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#490af5" />
-                    <stop offset="100%" stopColor="#7751e1" />
+                    <stop offset="0%" stopColor="#020c45" />
+                    <stop offset="100%" stopColor="#1f317a" />
                   </linearGradient>
                   <linearGradient id="qdGrad1" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#5525da" />
-                    <stop offset="100%" stopColor="#8267cb" />
+                    <stop offset="0%" stopColor="#16225c" />
+                    <stop offset="100%" stopColor="#3a4887" />
                   </linearGradient>
                   <linearGradient id="qdGrad2" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#6241be" />
-                    <stop offset="100%" stopColor="#997ce9" />
+                    <stop offset="0%" stopColor="#3a4887" />
+                    <stop offset="100%" stopColor="#81815D" />
                   </linearGradient>
                   <linearGradient id="qdGrad3" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#7751e1" />
-                    <stop offset="100%" stopColor="#b69dfb" />
+                    <stop offset="0%" stopColor="#6b6b4c" />
+                    <stop offset="100%" stopColor="#999974" />
                   </linearGradient>
                   <linearGradient id="qdGrad4" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#8a81b1" />
-                    <stop offset="100%" stopColor="#c5c0d8" />
+                    <stop offset="0%" stopColor="#340A0E" />
+                    <stop offset="100%" stopColor="#732930" />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" horizontal={false} />

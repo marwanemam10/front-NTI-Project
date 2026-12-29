@@ -10,7 +10,6 @@ import {
   LogOut,
   ChevronLeft,
   ChevronRight,
-  ShieldCheck,
   X,
 } from 'lucide-react';
 import { useAppData } from '../../context/AppDataContext';
@@ -63,9 +62,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
             }`}
           >
             <div className="flex items-center gap-2.5 overflow-hidden">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--primary-500)] text-white shadow-sm">
-                <ShieldCheck className="h-5 w-5" />
-              </div>
+              <img
+                src="/raqeeb-logo.svg"
+                alt="RAQEEB Logo"
+                className="h-9 w-9 shrink-0 rounded-xl bg-[#020c45] p-1 object-contain shadow-sm"
+              />
               {!isCompact && (
                 <div className="min-w-0">
                   <span className="block truncate text-sm font-bold tracking-tight text-[var(--text-950)]">

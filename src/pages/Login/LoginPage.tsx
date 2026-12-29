@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import {
-  ShieldCheck,
   Eye,
   EyeOff,
   Lock,
@@ -84,23 +83,25 @@ export const LoginPage: React.FC = () => {
         className="relative hidden lg:flex lg:w-[48%] flex-col justify-between overflow-hidden p-12 text-white"
         style={{
           background:
-            'linear-gradient(145deg, var(--primary-800) 0%, var(--primary-600) 52%, var(--secondary-700) 100%)',
+            'linear-gradient(145deg, #020c45 0%, #0b1654 55%, #340A0E 100%)',
         }}
       >
         {/* Subtle geometric decoration */}
         <div
           className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full opacity-15"
-          style={{ background: 'radial-gradient(circle, #ffffff 0%, transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, #81815D 0%, transparent 70%)' }}
         />
         <div
-          className="pointer-events-none absolute -bottom-32 -left-20 h-96 w-96 rounded-full opacity-10"
-          style={{ background: 'radial-gradient(circle, var(--accent-200) 0%, transparent 70%)' }}
+          className="pointer-events-none absolute -bottom-32 -left-20 h-96 w-96 rounded-full opacity-20"
+          style={{ background: 'radial-gradient(circle, #340A0E 0%, transparent 70%)' }}
         />
 
         <div className="relative z-10 flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15 backdrop-blur-sm border border-white/20">
-            <ShieldCheck className="h-6 w-6 text-white" />
-          </div>
+          <img
+            src="/raqeeb-logo.svg"
+            alt="RAQEEB Logo"
+            className="h-12 w-12 rounded-xl bg-white/10 p-1.5 object-contain backdrop-blur-sm border border-white/20"
+          />
           <div>
             <span className="block text-xl font-bold tracking-tight">RAQEEB (رقيب)</span>
             <span className="block text-xs text-white/75">
@@ -161,9 +162,11 @@ export const LoginPage: React.FC = () => {
         <div className="w-full max-w-md">
           {/* Mobile logo */}
           <div className="mb-8 flex items-center gap-2.5 lg:hidden">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--primary-500)] text-white">
-              <ShieldCheck className="h-5 w-5" />
-            </div>
+            <img
+              src="/raqeeb-logo.svg"
+              alt="RAQEEB Logo"
+              className="h-10 w-10 rounded-xl bg-[#020c45] p-1 object-contain"
+            />
             <div>
               <span className="block text-lg font-bold text-[var(--text-950)]">RAQEEB (رقيب)</span>
               <span className="block text-xs text-[var(--text-500)]">
@@ -177,10 +180,17 @@ export const LoginPage: React.FC = () => {
             style={{ boxShadow: 'var(--shadow-card)' }}
           >
             <div className="mb-6">
-              <span className="inline-block rounded-md bg-[var(--primary-50)] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--primary-700)]">
-                Administrator Portal
-              </span>
-              <h1 className="mt-3 text-2xl font-bold tracking-tight text-[var(--text-950)]">
+              <div className="mb-4 flex items-center gap-3">
+                <img
+                  src="/raqeeb-logo.svg"
+                  alt="RAQEEB Logo"
+                  className="h-11 w-11 rounded-xl bg-[#020c45] p-1.5 object-contain shadow-xs"
+                />
+                <span className="inline-block rounded-md bg-[var(--primary-50)] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--primary-700)] border border-[var(--accent-300)]/40">
+                  Administrator Portal
+                </span>
+              </div>
+              <h1 className="text-2xl font-bold tracking-tight text-[var(--text-950)]">
                 Sign in to Dashboard
               </h1>
               <p className="mt-1 text-sm text-[var(--text-600)]">

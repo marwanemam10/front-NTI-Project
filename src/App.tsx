@@ -4,6 +4,7 @@ import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
 import { AppDataProvider } from './context/AppDataContext';
 import { ProtectedRoute } from './components/common/ProtectedRoute';
+import { SplashScreen } from './components/common/SplashScreen';
 import { DashboardLayout } from './components/layout/DashboardLayout';
 import { LoginPage } from './pages/Login/LoginPage';
 import { OverviewPage } from './pages/Dashboard/OverviewPage';
@@ -18,6 +19,7 @@ export function App() {
       <ToastProvider>
         <AuthProvider>
           <AppDataProvider>
+            <SplashScreen />
             <BrowserRouter>
               <Routes>
                 <Route path="/login" element={<LoginPage />} />

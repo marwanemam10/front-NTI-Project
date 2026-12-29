@@ -47,11 +47,11 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
     >
       {/* Subtle ambient ring */}
       <div className="splash-enter relative flex flex-col items-center px-6 text-center">
-        <div className="relative flex h-28 w-28 items-center justify-center rounded-3xl border border-[#81815D]/35 bg-white/8 p-4 shadow-2xl backdrop-blur-md sm:h-32 sm:w-32">
+        <div className="relative flex w-64 items-center justify-center rounded-3xl border border-[#81815D]/35 bg-white/8 px-6 py-5 shadow-2xl backdrop-blur-md sm:w-80">
           <img
             src="/raqeeb-logo.svg"
             alt="RAQEEB (رقيب) Logo"
-            className="h-full w-full object-contain"
+            className="h-auto w-full object-contain"
           />
         </div>
 

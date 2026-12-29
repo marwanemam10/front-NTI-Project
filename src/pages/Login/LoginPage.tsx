@@ -96,11 +96,11 @@ export const LoginPage: React.FC = () => {
           style={{ background: 'radial-gradient(circle, #340A0E 0%, transparent 70%)' }}
         />
 
-        <div className="relative z-10 flex items-center gap-3">
+        <div className="relative z-10 flex items-center gap-3.5">
           <img
             src="/raqeeb-logo.svg"
             alt="RAQEEB Logo"
-            className="h-12 w-12 rounded-xl bg-white/10 p-1.5 object-contain backdrop-blur-sm border border-white/20"
+            className="h-14 w-auto rounded-xl bg-white/10 px-2.5 py-1.5 object-contain backdrop-blur-sm border border-white/20"
           />
           <div>
             <span className="block text-xl font-bold tracking-tight">RAQEEB (رقيب)</span>
@@ -161,11 +161,11 @@ export const LoginPage: React.FC = () => {
       <div className="flex flex-1 flex-col items-center justify-center p-6 sm:p-10">
         <div className="w-full max-w-md">
           {/* Mobile logo */}
-          <div className="mb-8 flex items-center gap-2.5 lg:hidden">
+          <div className="mb-8 flex items-center gap-3 lg:hidden">
             <img
               src="/raqeeb-logo.svg"
               alt="RAQEEB Logo"
-              className="h-10 w-10 rounded-xl bg-[#020c45] p-1 object-contain"
+              className="h-12 w-auto rounded-xl bg-[#020c45] px-2.5 py-1.5 object-contain"
             />
             <div>
               <span className="block text-lg font-bold text-[var(--text-950)]">RAQEEB (رقيب)</span>
@@ -180,11 +180,11 @@ export const LoginPage: React.FC = () => {
             style={{ boxShadow: 'var(--shadow-card)' }}
           >
             <div className="mb-6">
-              <div className="mb-4 flex items-center gap-3">
+              <div className="mb-4 flex items-center justify-between gap-3">
                 <img
                   src="/raqeeb-logo.svg"
                   alt="RAQEEB Logo"
-                  className="h-11 w-11 rounded-xl bg-[#020c45] p-1.5 object-contain shadow-xs"
+                  className="h-14 w-auto rounded-xl bg-[#020c45] px-3 py-1.5 object-contain shadow-xs"
                 />
                 <span className="inline-block rounded-md bg-[var(--primary-50)] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--primary-700)] border border-[var(--accent-300)]/40">
                   Administrator Portal

@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAppData } from '../../context/AppDataContext';
+import { Logo } from '../common/Logo';
 
 interface SidebarProps {
   collapsed: boolean;
@@ -62,13 +63,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             }`}
           >
             <div className="flex items-center gap-2.5 overflow-hidden">
-              <img
-                src="/raqeeb-logo.svg"
-                alt="RAQEEB Logo"
-                className={`shrink-0 rounded-xl bg-white border border-[var(--border-subtle)] object-contain shadow-xs ${
-                  isCompact ? 'h-9 w-9 p-0.5' : 'h-12 w-auto px-2 py-1'
-                }`}
-              />
+              <Logo className={`shrink-0 ${isCompact ? 'h-9 w-9' : 'h-12 w-auto'}`} />
               {!isCompact && (
                 <span className="min-w-0 truncate text-[11px] font-medium leading-tight text-[var(--text-500)]">
                   Call Quality Ops

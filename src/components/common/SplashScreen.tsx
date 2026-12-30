@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Logo } from './Logo';
 
 const SPLASH_SESSION_KEY = 'raqeeb_splash_shown';
 
@@ -47,12 +48,8 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
     >
       {/* Subtle ambient ring */}
       <div className="splash-enter relative flex flex-col items-center px-6 text-center">
-        <div className="relative flex w-80 items-center justify-center rounded-3xl border border-[#81815D]/40 bg-white px-8 py-6 shadow-2xl sm:w-[420px]">
-          <img
-            src="/raqeeb-logo.svg"
-            alt="RAQEEB (رقيب) Logo"
-            className="h-auto w-full object-contain"
-          />
+        <div className="relative flex w-80 items-center justify-center sm:w-[420px]">
+          <Logo variant="light" alt="RAQEEB (رقيب) Logo" className="h-auto w-full" />
         </div>
 
         <h1 className="mt-6 text-2xl font-bold tracking-tight text-[#f2f2f2] sm:text-3xl">

@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { DEMO_ADMIN_CREDENTIALS, useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
+import { Logo } from '../../components/common/Logo';
 
 export const LoginPage: React.FC = () => {
   const { isAuthenticated, login } = useAuth();
@@ -97,11 +98,7 @@ export const LoginPage: React.FC = () => {
         />
 
         <div className="relative z-10 flex items-center gap-4">
-          <img
-            src="/raqeeb-logo.svg"
-            alt="RAQEEB Logo"
-            className="h-24 w-auto rounded-2xl bg-white px-4 py-2 object-contain shadow-lg border border-[#81815D]/40"
-          />
+          <Logo variant="light" className="h-24 w-auto" />
           <div>
             <span className="block text-xl font-bold tracking-tight">RAQEEB (رقيب)</span>
             <span className="block text-xs text-white/75">
@@ -162,11 +159,7 @@ export const LoginPage: React.FC = () => {
         <div className="w-full max-w-md">
           {/* Mobile logo */}
           <div className="mb-8 flex items-center gap-3 lg:hidden">
-            <img
-              src="/raqeeb-logo.svg"
-              alt="RAQEEB Logo"
-              className="h-16 w-auto rounded-xl bg-white px-3 py-1.5 object-contain border border-[var(--border-default)] shadow-xs"
-            />
+            <Logo className="h-16 w-auto" />
             <div>
               <span className="block text-lg font-bold text-[var(--text-950)]">RAQEEB (رقيب)</span>
               <span className="block text-xs text-[var(--text-500)]">
@@ -181,11 +174,7 @@ export const LoginPage: React.FC = () => {
           >
             <div className="mb-6">
               <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-                <img
-                  src="/raqeeb-logo.svg"
-                  alt="RAQEEB Logo"
-                  className="h-20 w-auto rounded-xl bg-white px-3 py-1.5 object-contain border border-[var(--border-subtle)] shadow-xs"
-                />
+                <Logo className="h-20 w-auto" />
                 <span className="inline-block rounded-md bg-[var(--primary-50)] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--primary-700)] border border-[var(--accent-300)]/40">
                   Administrator Portal
                 </span>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import {
   Eye,
   EyeOff,
@@ -7,9 +7,7 @@ import {
   Mail,
   AlertCircle,
   CheckCircle2,
-  Cpu,
-  BarChart3,
-  Headphones,
+  ArrowLeft,
 } from 'lucide-react';
 import { DEMO_ADMIN_CREDENTIALS, useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
@@ -79,94 +77,16 @@ export const LoginPage: React.FC = () => {
 
   return (
     <div className="flex min-h-screen bg-[var(--surface-page)]">
-      {/* Left Branding Panel */}
-      <div
-        className="relative hidden lg:flex lg:w-[48%] flex-col justify-between overflow-hidden p-12 text-white"
-        style={{
-          background:
-            'linear-gradient(145deg, #020c45 0%, #0b1654 55%, #340A0E 100%)',
-        }}
-      >
-        {/* Subtle geometric decoration */}
-        <div
-          className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full opacity-15"
-          style={{ background: 'radial-gradient(circle, #81815D 0%, transparent 70%)' }}
-        />
-        <div
-          className="pointer-events-none absolute -bottom-32 -left-20 h-96 w-96 rounded-full opacity-20"
-          style={{ background: 'radial-gradient(circle, #340A0E 0%, transparent 70%)' }}
-        />
-
-        <div className="relative z-10 flex items-center gap-4">
-          <Logo variant="light" className="h-24 w-auto" />
-          <div>
-            <span className="block text-xl font-bold tracking-tight">RAQEEB (رقيب)</span>
-            <span className="block text-xs text-white/75">
-              Enterprise Call Quality Monitoring
-            </span>
-          </div>
-        </div>
-
-        <div className="relative z-10 max-w-lg space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-white/90">
-            <span className="h-2 w-2 rounded-full bg-emerald-400" />
-            AI-Powered Quality Assurance Platform
-          </div>
-
-          <h2 className="text-3xl font-bold leading-tight tracking-tight xl:text-4xl">
-            Monitor every sampled call with deterministic precision.
-          </h2>
-
-          <p className="text-sm leading-relaxed text-white/80">
-            Centralized administrator console for tracking multi-agent call evaluation pipelines,
-            auditing employee SOP compliance, reviewing call recordings, and triaging low-score
-            quality control cases.
-          </p>
-
-          <div className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-3">
-            <div className="rounded-xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-xs">
-              <Cpu className="h-4 w-4 text-white/90" />
-              <p className="mt-2 text-xs font-semibold">3-Agent Pipeline</p>
-              <p className="mt-0.5 text-[11px] text-white/70">
-                Compliance, Sentiment & Ticket Validation
-              </p>
-            </div>
-            <div className="rounded-xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-xs">
-              <BarChart3 className="h-4 w-4 text-white/90" />
-              <p className="mt-2 text-xs font-semibold">Executive Reports</p>
-              <p className="mt-0.5 text-[11px] text-white/70">
-                Weekly Employee & Monthly QC PDFs
-              </p>
-            </div>
-            <div className="rounded-xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-xs">
-              <Headphones className="h-4 w-4 text-white/90" />
-              <p className="mt-2 text-xs font-semibold">QC Call Review</p>
-              <p className="mt-0.5 text-[11px] text-white/70">
-                Instant triage for calls below 50%
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="relative z-10 flex items-center justify-between border-t border-white/15 pt-6 text-xs text-white/70">
-          <span>Single-Role Admin Access (ADMIN)</span>
-          <span>Frontend Demo v1.0</span>
-        </div>
-      </div>
-
-      {/* Right Login Form Panel */}
+      {/* Login Form */}
       <div className="flex flex-1 flex-col items-center justify-center p-6 sm:p-10">
         <div className="w-full max-w-md">
-          {/* Mobile logo */}
-          <div className="mb-8 flex items-center gap-3 lg:hidden">
-            <Logo className="h-16 w-auto" />
-            <div>
-              <span className="block text-lg font-bold text-[var(--text-950)]">RAQEEB (رقيب)</span>
-              <span className="block text-xs text-[var(--text-500)]">
-                Call Quality Monitoring Platform
-              </span>
-            </div>
-          </div>
+          <Link
+            to="/"
+            className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-600)] hover:text-[var(--text-900)]"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            Back to home
+          </Link>
 
           <div
             className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-7 sm:p-8"

@@ -7,6 +7,7 @@ import { ProtectedRoute } from './components/common/ProtectedRoute';
 import { SplashScreen } from './components/common/SplashScreen';
 import { DashboardLayout } from './components/layout/DashboardLayout';
 import { LoginPage } from './pages/Login/LoginPage';
+import { LandingPage } from './pages/Landing/LandingPage';
 import { OverviewPage } from './pages/Dashboard/OverviewPage';
 import { AgentsMonitoringPage } from './pages/AgentsMonitoring/AgentsMonitoringPage';
 import { CallsManagementPage } from './pages/CallsManagement/CallsManagementPage';
@@ -22,6 +23,7 @@ export function App() {
             <SplashScreen />
             <BrowserRouter>
               <Routes>
+                <Route path="/" element={<LandingPage />} />
                 <Route path="/login" element={<LoginPage />} />
                 <Route
                   element={

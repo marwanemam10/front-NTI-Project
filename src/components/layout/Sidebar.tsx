@@ -54,7 +54,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     const isCompact = !isMobile && collapsed;
 
     return (
-      <div className="flex h-full flex-col justify-between bg-[var(--surface-card)] border-r border-[var(--border-subtle)]">
+      <div className="app-sidebar flex h-full flex-col justify-between bg-[var(--surface-chrome)] border-r border-[var(--border-subtle)]">
         {/* Top Logo */}
         <div>
           <div
@@ -117,12 +117,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   onClick={isMobile ? onCloseMobile : undefined}
                   title={isCompact ? item.label : undefined}
                   className={({ isActive }) =>
-                    `group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
+                    `group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
                       isCompact ? 'justify-center' : ''
                     } ${
                       isActive
-                        ? 'bg-[var(--primary-500)] text-white shadow-xs'
-                        : 'text-[var(--text-700)] hover:bg-[var(--surface-hover)] hover:text-[var(--primary-700)]'
+                        ? 'nav-active bg-[var(--nav-active-bg)] text-[var(--nav-active-fg)]'
+                        : 'text-[var(--text-700)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-950)]'
                     }`
                   }
                 >
@@ -131,7 +131,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       <Icon
                         className={`h-4.5 w-4.5 shrink-0 ${
                           isActive
-                            ? 'text-white'
+                            ? 'text-[var(--nav-active-icon)]'
                             : 'text-[var(--text-500)] group-hover:text-[var(--primary-600)]'
                         }`}
                       />
@@ -140,7 +140,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         <span
                           className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                             isActive
-                              ? 'bg-white/20 text-white'
+                              ? 'bg-white/15 text-[var(--nav-active-fg)]'
                               : 'bg-[var(--danger-bg)] text-[var(--danger-fg)]'
                           }`}
                         >

@@ -77,8 +77,8 @@ export const LoginPage: React.FC = () => {
 
   return (
     <div className="flex min-h-screen bg-[var(--surface-page)]">
-      {/* Login Form */}
-      <div className="flex flex-1 flex-col items-center justify-center p-6 sm:p-10">
+      {/* Login Form (soft neon glow behind the card in dark mode) */}
+      <div className="login-glow flex flex-1 flex-col items-center justify-center p-6 sm:p-10">
         <div className="w-full max-w-md">
           <Link
             to="/"

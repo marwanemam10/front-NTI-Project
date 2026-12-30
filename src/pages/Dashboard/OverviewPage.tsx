@@ -217,7 +217,7 @@ export const OverviewPage: React.FC = () => {
       sub: 'Active agent pipeline',
       trend: 'Live stage tracking',
       icon: Cpu,
-      accent: 'bg-[var(--secondary-100)] text-[var(--secondary-600)]',
+      accent: 'bg-[var(--info-bg)] text-[var(--info-fg)]',
       onClick: () => navigate('/agents-monitoring'),
     },
     {

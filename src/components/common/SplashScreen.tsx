@@ -47,7 +47,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
       }`}
       style={{
         background:
-          'radial-gradient(circle at 15% 20%, rgba(129, 129, 93, 0.16) 0%, transparent 45%), radial-gradient(circle at 85% 80%, rgba(2, 12, 69, 0.55) 0%, transparent 50%), linear-gradient(155deg, #340A0E 0%, #2a080b 55%, #12050a 100%)',
+          'radial-gradient(ellipse 60% 55% at 80% 30%, rgba(74, 94, 224, 0.22) 0%, transparent 70%), radial-gradient(ellipse 45% 40% at 10% 90%, rgba(52, 10, 14, 0.55) 0%, transparent 70%), linear-gradient(rgba(123, 140, 255, 0.045) 1px, transparent 1px) 0 0 / 48px 48px, linear-gradient(90deg, rgba(123, 140, 255, 0.045) 1px, transparent 1px) 0 0 / 48px 48px, linear-gradient(160deg, #16181c 0%, #111214 60%, #0d0e10 100%)',
       }}
     >
       {/* Subtle ambient ring */}

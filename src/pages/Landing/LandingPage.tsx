@@ -51,10 +51,11 @@ function useCountUp(target: number, start: boolean, durationMs = 1200) {
 type Lang = 'en' | 'ar';
 const LANG_STORAGE_KEY = 'raqeeb_landing_lang';
 
+// Dark Neon: charcoal, faint neon grid, soft navy glow, a touch of burgundy.
 const HERO_BG_DARK =
-  'radial-gradient(circle at 15% 20%, rgba(129, 129, 93, 0.16) 0%, transparent 45%), radial-gradient(circle at 85% 80%, rgba(2, 12, 69, 0.55) 0%, transparent 50%), linear-gradient(155deg, #340A0E 0%, #2a080b 55%, #12050a 100%)';
+  'radial-gradient(ellipse 60% 55% at 80% 30%, rgba(74, 94, 224, 0.22) 0%, transparent 70%), radial-gradient(ellipse 45% 40% at 10% 90%, rgba(52, 10, 14, 0.55) 0%, transparent 70%), linear-gradient(rgba(123, 140, 255, 0.045) 1px, transparent 1px) 0 0 / 48px 48px, linear-gradient(90deg, rgba(123, 140, 255, 0.045) 1px, transparent 1px) 0 0 / 48px 48px, linear-gradient(160deg, #16181c 0%, #111214 60%, #0d0e10 100%)';
 const HERO_BG_LIGHT =
-  'radial-gradient(circle at 12% 15%, rgba(52, 10, 14, 0.07) 0%, transparent 45%), radial-gradient(circle at 88% 80%, rgba(129, 129, 93, 0.16) 0%, transparent 45%), linear-gradient(160deg, #ffffff 0%, #f9f0f1 55%, #f3f1ea 100%)';
+  'radial-gradient(circle at 12% 15%, rgba(2, 12, 69, 0.06) 0%, transparent 45%), radial-gradient(circle at 88% 80%, rgba(129, 129, 93, 0.16) 0%, transparent 45%), linear-gradient(160deg, #ffffff 0%, #eef0f8 55%, #f3f1ea 100%)';
 
 const featureIcons: LucideIcon[] = [ShieldCheck, SmilePlus, TicketCheck, Cpu, TriangleAlert, FileBarChart2];
 const stepIcons: LucideIcon[] = [Shuffle, BookOpenCheck, ClipboardCheck, Gauge];
@@ -383,11 +384,11 @@ export const LandingPage: React.FC = () => {
   const heroMuted = isDark ? 'text-white/80' : 'text-[var(--text-600)]';
   const navLink = isDark ? 'text-white/80 hover:text-white' : 'text-[var(--text-700)] hover:text-[var(--text-950)]';
   const ghostBtn = isDark
-    ? 'border-white/25 text-white hover:bg-white/10'
+    ? 'border-white/15 bg-white/[0.03] text-[#f2f2f2] hover:border-[#7b8cff]/50 hover:bg-white/[0.06]'
     : 'border-[var(--border-default)] bg-white/70 text-[var(--text-900)] hover:bg-white';
   const solidBtn = isDark
-    ? 'bg-white text-[#340A0E] hover:bg-white/90'
-    : 'bg-[#340A0E] text-white hover:bg-[#4a1016]';
+    ? 'bg-[#4a5ee0] text-white hover:bg-[#5a6dea] hover:shadow-[0_0_24px_-6px_rgba(123,140,255,0.7)]'
+    : 'bg-[#020c45] text-white hover:bg-[#0b1654]';
 
   return (
     <div
@@ -399,7 +400,7 @@ export const LandingPage: React.FC = () => {
     >
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#340A0E]"
+        className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#020c45]"
       >
         {t.skip}
       </a>

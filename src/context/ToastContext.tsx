@@ -43,7 +43,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className="pointer-events-auto flex items-start gap-3 rounded-xl border border-[var(--border-default)] bg-[var(--surface-elevated)] p-3.5 shadow-lg transition-all"
+            className="toast-enter pointer-events-auto flex items-start gap-3 rounded-xl border border-[var(--border-default)] bg-[var(--surface-elevated)] p-3.5 shadow-lg transition-all"
             style={{ boxShadow: 'var(--shadow-elevated)' }}
           >
             <div className="mt-0.5">{iconMap[toast.type]}</div>

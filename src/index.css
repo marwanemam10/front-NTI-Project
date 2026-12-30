@@ -240,13 +240,153 @@ html {
   box-shadow: var(--shadow-card);
 }
 
+/* ---------- Dashboard-wide motion ----------
+   .page-enter wraps each dashboard page (DashboardLayout, keyed by route), so
+   these replay on every navigation. Stat-card tilt + count-up live in
+   src/hooks/useDashboardMotion.ts. */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Page sections rise in one after another. */
+.page-enter > * > * {
+  animation: landing-fade-up 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.page-enter > * > *:nth-child(2) { animation-delay: 70ms; }
+.page-enter > * > *:nth-child(3) { animation-delay: 140ms; }
+.page-enter > * > *:nth-child(4) { animation-delay: 210ms; }
+.page-enter > * > *:nth-child(5) { animation-delay: 280ms; }
+.page-enter > * > *:nth-child(n + 6) { animation-delay: 350ms; }
+
+/* Cards inside a section's grid (stat rows) cascade in too. */
+.page-enter > * > section.grid > * {
+  animation: pop-in 550ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.page-enter > * > section.grid > *:nth-child(2) { animation-delay: 60ms; }
+.page-enter > * > section.grid > *:nth-child(3) { animation-delay: 120ms; }
+.page-enter > * > section.grid > *:nth-child(4) { animation-delay: 180ms; }
+.page-enter > * > section.grid > *:nth-child(5) { animation-delay: 240ms; }
+.page-enter > * > section.grid > *:nth-child(n + 6) { animation-delay: 300ms; }
+
+/* Table rows appear one after another (opacity only: transforms break table layout). */
+.page-enter tbody tr {
+  animation: fade-in 400ms ease-out both;
+}
+.page-enter tbody tr:nth-child(2) { animation-delay: 30ms; }
+.page-enter tbody tr:nth-child(3) { animation-delay: 60ms; }
+.page-enter tbody tr:nth-child(4) { animation-delay: 90ms; }
+.page-enter tbody tr:nth-child(5) { animation-delay: 120ms; }
+.page-enter tbody tr:nth-child(6) { animation-delay: 150ms; }
+.page-enter tbody tr:nth-child(7) { animation-delay: 180ms; }
+.page-enter tbody tr:nth-child(8) { animation-delay: 210ms; }
+.page-enter tbody tr:nth-child(n + 9) { animation-delay: 240ms; }
+
+/* Dialogs: backdrop fades, panel pops. Dropdowns and toasts slide in. */
+[role='dialog'] {
+  animation: fade-in 200ms ease-out both;
+}
+[role='dialog'] > * {
+  animation: pop-in 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.dropdown-enter {
+  transform-origin: top right;
+  animation: pop-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.toast-enter {
+  animation: toast-in 350ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Press feedback on every enabled button. */
+button:not(:disabled):active {
+  scale: 0.97;
+}
+
+/* Stat cards tagged by useDashboardMotion share the landing tilt styles. */
+[data-tilt] {
+  position: relative;
+  transform-style: preserve-3d;
+  transition:
+    transform 500ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 300ms ease-out;
+}
+[data-tilt].is-tilting {
+  z-index: 2;
+  transition:
+    transform 120ms ease-out,
+    box-shadow 300ms ease-out;
+  /* !important: the cards set their resting shadow inline */
+  box-shadow:
+    0 24px 48px -14px rgba(2, 12, 69, 0.35),
+    0 10px 20px -10px rgba(2, 12, 69, 0.25) !important;
+}
+[data-theme='dark'] [data-tilt].is-tilting {
+  box-shadow:
+    0 24px 48px -14px rgba(0, 0, 0, 0.75),
+    0 0 0 1px rgba(122, 142, 224, 0.35) !important;
+}
+[data-tilt]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(122, 142, 224, 0.2), transparent 60%);
+}
+[data-theme='dark'] [data-tilt]::after {
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.12), transparent 60%);
+}
+[data-tilt].is-tilting::after {
+  opacity: 1;
+}
+
 /* Reduced motion: show the final state immediately. */
 @media (prefers-reduced-motion: reduce) {
   .landing-enter,
   .landing-bar,
-  [data-reveal] {
+  [data-reveal],
+  .page-enter > * > *,
+  .page-enter > * > section.grid > *,
+  .page-enter tbody tr,
+  [role='dialog'],
+  [role='dialog'] > *,
+  .dropdown-enter,
+  .toast-enter {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;
+  }
+
+  button:not(:disabled):active {
+    scale: none;
   }
 }

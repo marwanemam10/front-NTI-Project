@@ -1,5 +1,5 @@
-import React, { useCallback, useState } from 'react';
-import { Outlet, useNavigate } from 'react-router-dom';
+import React, { useCallback, useRef, useState } from 'react';
+import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
 import { Header } from './Header';
 import { useAuth } from '../../context/AuthContext';
@@ -7,6 +7,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { useToast } from '../../context/ToastContext';
 import { X, Sun, Moon, Sliders } from 'lucide-react';
 import { useEscapeKey } from '../../hooks/useEscapeKey';
+import { useDashboardMotion } from '../../hooks/useDashboardMotion';
 
 export const DashboardLayout: React.FC = () => {
   const [collapsed, setCollapsed] = useState(false);
@@ -17,6 +18,9 @@ export const DashboardLayout: React.FC = () => {
   const { addToast } = useToast();
   const navigate = useNavigate();
   const closeSettings = useCallback(() => setSettingsOpen(false), []);
+  const location = useLocation();
+  const mainRef = useRef<HTMLElement>(null);
+  useDashboardMotion(mainRef, location.pathname);
   useEscapeKey(settingsOpen, closeSettings);
 
   const handleLogout = () => {
@@ -42,8 +46,9 @@ export const DashboardLayout: React.FC = () => {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <Header onOpenMobileMenu={() => setMobileOpen(true)} onLogout={handleLogout} />
-        <main className="flex-1 p-4 sm:p-6">
-          <div className="mx-auto max-w-[1440px]">
+        <main ref={mainRef} className="flex-1 p-4 sm:p-6">
+          {/* key: replay the page entrance animation on every navigation */}
+          <div key={location.pathname} className="page-enter mx-auto max-w-[1440px]">
             <Outlet />
           </div>
         </main>

@@ -138,7 +138,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu, onLogout }) =>
 
           {notifOpen && (
             <div
-              className="absolute right-0 mt-2 w-80 rounded-2xl border border-[var(--border-default)] bg-[var(--surface-elevated)] p-2 shadow-xl"
+              className="dropdown-enter absolute right-0 mt-2 w-80 rounded-2xl border border-[var(--border-default)] bg-[var(--surface-elevated)] p-2 shadow-xl"
               style={{ boxShadow: 'var(--shadow-elevated)' }}
             >
               <div className="flex items-center justify-between px-3 py-2 border-b border-[var(--border-subtle)]">
@@ -207,7 +207,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu, onLogout }) =>
 
           {profileOpen && (
             <div
-              className="absolute right-0 mt-2 w-60 rounded-2xl border border-[var(--border-default)] bg-[var(--surface-elevated)] p-2 shadow-xl"
+              className="dropdown-enter absolute right-0 mt-2 w-60 rounded-2xl border border-[var(--border-default)] bg-[var(--surface-elevated)] p-2 shadow-xl"
               style={{ boxShadow: 'var(--shadow-elevated)' }}
             >
               <div className="px-3 py-2 border-b border-[var(--border-subtle)]">

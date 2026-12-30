@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -21,6 +21,31 @@ import type { LucideIcon } from 'lucide-react';
 import { Logo } from '../../components/common/Logo';
 import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
+import { onSplashDone } from '../../utils/splashSignal';
+
+/** Inline style that sets the stagger delay used by the landing animations. */
+const delay = (ms: number) => ({ '--d': `${ms}ms` }) as React.CSSProperties;
+
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** Counts from 0 to `target` once `start` is true (final value right away under reduced motion). */
+function useCountUp(target: number, start: boolean, durationMs = 1200) {
+  const [value, setValue] = useState(0);
+  useEffect(() => {
+    if (!start || prefersReducedMotion()) return;
+    let frame = 0;
+    const t0 = performance.now();
+    const tick = (now: number) => {
+      const p = Math.min(1, (now - t0) / durationMs);
+      setValue(target * (1 - Math.pow(1 - p, 3))); // ease-out cubic
+      if (p < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [target, start, durationMs]);
+  return start && prefersReducedMotion() ? target : value;
+}
 
 type Lang = 'en' | 'ar';
 const LANG_STORAGE_KEY = 'raqeeb_landing_lang';
@@ -217,7 +242,12 @@ function readInitialLang(): Lang {
 }
 
 /** Static product preview for the hero. Clearly marked as sample data. */
-const ProductPreview: React.FC<{ isDark: boolean; t: (typeof copy)[Lang]['preview'] }> = ({ isDark, t }) => {
+const ProductPreview: React.FC<{ isDark: boolean; ready: boolean; t: (typeof copy)[Lang]['preview'] }> = ({
+  isDark,
+  ready,
+  t,
+}) => {
+  const avg = useCountUp(78.7, ready);
   const card = isDark
     ? 'border-white/15 bg-white/[0.06] text-white backdrop-blur-sm'
     : 'border-[var(--border-subtle)] bg-white text-[var(--text-950)]';
@@ -226,7 +256,12 @@ const ProductPreview: React.FC<{ isDark: boolean; t: (typeof copy)[Lang]['previe
   const track = isDark ? 'bg-white/10' : 'bg-[var(--surface-muted)]';
 
   return (
-    <div className={`w-full max-w-md rounded-2xl border p-5 shadow-2xl ${card}`} aria-label={t.aria} role="img">
+    <div
+      className={`landing-enter w-full max-w-md rounded-2xl border p-5 shadow-2xl ${card}`}
+      style={delay(350)}
+      aria-label={t.aria}
+      role="img"
+    >
       <div className="flex items-center justify-between gap-3">
         <span className="text-sm font-semibold">{t.title}</span>
         <span className={`rounded-md border px-2 py-0.5 text-xs ${isDark ? 'border-white/20' : 'border-[var(--border-default)]'} ${muted}`}>
@@ -237,7 +272,9 @@ const ProductPreview: React.FC<{ isDark: boolean; t: (typeof copy)[Lang]['previe
       <div className="mt-4 grid grid-cols-2 gap-3">
         <div className={`rounded-xl p-3 ${tile}`}>
           <span className={`block text-xs ${muted}`}>{t.avg}</span>
-          <span className="mt-1 block text-2xl font-bold" dir="ltr">78.7%</span>
+          <span className="mt-1 block text-2xl font-bold tabular-nums" dir="ltr">
+            {avg.toFixed(1)}%
+          </span>
         </div>
         <div className={`rounded-xl p-3 ${tile}`}>
           <span className={`block text-xs ${muted}`}>{t.flagged}</span>
@@ -246,13 +283,16 @@ const ProductPreview: React.FC<{ isDark: boolean; t: (typeof copy)[Lang]['previe
       </div>
 
       <div className="mt-4 space-y-2">
-        {sampleBars.map((bar) => (
+        {sampleBars.map((bar, i) => (
           <div key={bar.label} className="flex items-center gap-3 text-xs">
             <span className={`w-20 shrink-0 whitespace-nowrap ${muted}`}>
               {bar.label === 'below' ? t.below : <span dir="ltr">{bar.label}</span>}
             </span>
             <div className={`h-2 flex-1 rounded-full ${track}`}>
-              <div className={`h-2 rounded-full ${bar.color}`} style={{ width: bar.width }} />
+              <div
+                className={`landing-bar h-2 rounded-full ${bar.color}`}
+                style={{ width: bar.width, ...delay(650 + i * 90) }}
+              />
             </div>
           </div>
         ))}
@@ -288,6 +328,35 @@ export const LandingPage: React.FC = () => {
   const t = copy[lang];
   const isDark = theme === 'dark';
   const isAr = lang === 'ar';
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useState(false);
+
+  // Start the hero entrance once the splash screen (if any) is fading out.
+  useEffect(() => onSplashDone(() => requestAnimationFrame(() => setReady(true))), []);
+
+  // Reveal sections as they scroll into view.
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const targets = Array.from(root.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-visible)'));
+    if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+      targets.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -10% 0px', threshold: 0.15 }
+    );
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [lang]);
 
   useEffect(() => {
     try {
@@ -299,7 +368,14 @@ export const LandingPage: React.FC = () => {
 
   const primaryHref = isAuthenticated ? '/dashboard' : '/login';
   const primaryLabel = isAuthenticated ? t.ctaDashboard : t.ctaSignIn;
-  const arrow = <ArrowRight className={`h-4 w-4 ${isAr ? 'rotate-180' : ''}`} aria-hidden="true" />;
+  const arrow = (
+    <ArrowRight
+      className={`h-4 w-4 transition-transform duration-200 ${
+        isAr ? 'rotate-180 group-hover:-translate-x-1' : 'group-hover:translate-x-1'
+      }`}
+      aria-hidden="true"
+    />
+  );
 
   // Hero colors follow the theme: navy gradient in dark mode, soft light gradient in light mode.
   const heroText = isDark ? 'text-white' : 'text-[var(--text-950)]';
@@ -314,9 +390,10 @@ export const LandingPage: React.FC = () => {
 
   return (
     <div
+      ref={rootRef}
       lang={lang}
       dir={isAr ? 'rtl' : 'ltr'}
-      className="min-h-screen bg-[var(--surface-page)] text-[var(--text-900)]"
+      className={`min-h-screen bg-[var(--surface-page)] text-[var(--text-900)] ${ready ? 'landing-ready' : ''}`}
       style={isAr ? { fontFamily: "'Noto Sans Arabic', 'Inter', sans-serif" } : undefined}
     >
       <a
@@ -366,21 +443,27 @@ export const LandingPage: React.FC = () => {
         <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-10 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:pb-28 lg:pt-16">
           <div>
             <span
-              className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium ${
+              style={delay(0)}
+              className={`landing-enter inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium ${
                 isDark ? 'border-white/20 bg-white/10' : 'border-[var(--border-default)] bg-white/70 text-[var(--text-700)]'
               }`}
             >
               <span className={`h-1.5 w-1.5 rounded-full ${isDark ? 'bg-[#b5b592]' : 'bg-[#81815D]'}`} aria-hidden="true" />
               {t.badge}
             </span>
-            <h1 className={`mt-5 text-4xl font-bold tracking-tight sm:text-5xl ${isAr ? 'leading-snug' : 'leading-tight'}`}>
+            <h1
+              style={delay(90)}
+              className={`landing-enter mt-5 text-4xl font-bold tracking-tight sm:text-5xl ${isAr ? 'leading-snug' : 'leading-tight'}`}
+            >
               {t.title}
             </h1>
-            <p className={`mt-5 max-w-xl text-base leading-relaxed sm:text-lg ${heroMuted}`}>{t.subtitle}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <p style={delay(180)} className={`landing-enter mt-5 max-w-xl text-base leading-relaxed sm:text-lg ${heroMuted}`}>
+              {t.subtitle}
+            </p>
+            <div style={delay(270)} className="landing-enter mt-8 flex flex-wrap gap-3">
               <Link
                 to={primaryHref}
-                className={`inline-flex h-12 items-center gap-2 rounded-xl px-5 text-sm font-semibold transition-colors ${solidBtn}`}
+                className={`group inline-flex h-12 items-center gap-2 rounded-xl px-5 text-sm font-semibold transition-colors ${solidBtn}`}
               >
                 {primaryLabel}
                 {arrow}
@@ -395,7 +478,7 @@ export const LandingPage: React.FC = () => {
           </div>
 
           <div className="flex justify-center lg:justify-end">
-            <ProductPreview isDark={isDark} t={t.preview} />
+            <ProductPreview isDark={isDark} ready={ready} t={t.preview} />
           </div>
         </div>
       </header>
@@ -403,8 +486,8 @@ export const LandingPage: React.FC = () => {
       <main id="main">
         <section aria-label={t.highlightsLabel} className="border-y border-[var(--border-subtle)] bg-[var(--surface-card)]">
           <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-5 py-10 sm:px-8 lg:grid-cols-4">
-            {t.highlights.map((h) => (
-              <div key={h.label}>
+            {t.highlights.map((h, i) => (
+              <div key={i} data-reveal style={delay(i * 80)}>
                 <dt className="sr-only">{h.label}</dt>
                 <dd className="text-2xl font-bold text-[var(--text-950)] sm:text-3xl">
                   {/* Isolate so "100%" and "< 50%" keep their order in Arabic */}
@@ -418,7 +501,7 @@ export const LandingPage: React.FC = () => {
 
         <section id="features" aria-labelledby="features-title" className="scroll-mt-6">
           <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
-            <div className="max-w-2xl">
+            <div className="max-w-2xl" data-reveal>
               <p className={`text-sm font-semibold text-[var(--accent-600)] ${isAr ? '' : 'uppercase tracking-wider'}`}>
                 {t.featuresEyebrow}
               </p>
@@ -432,17 +515,18 @@ export const LandingPage: React.FC = () => {
               {t.features.map(({ title, body }, i) => {
                 const Icon = featureIcons[i];
                 return (
+                  <div key={i} data-reveal style={delay((i % 3) * 90)}>
                   <article
-                    key={title}
-                    className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6"
+                    className="group h-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 transition duration-300 ease-out hover:-translate-y-1 hover:border-[var(--border-default)] hover:shadow-lg"
                     style={{ boxShadow: 'var(--shadow-card)' }}
                   >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--primary-50)] text-[var(--primary-500)]">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--primary-50)] text-[var(--primary-500)] transition-transform duration-300 ease-out group-hover:scale-110">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <h3 className="mt-4 text-base font-semibold text-[var(--text-950)]">{title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-[var(--text-600)]">{body}</p>
                   </article>
+                  </div>
                 );
               })}
             </div>
@@ -455,7 +539,7 @@ export const LandingPage: React.FC = () => {
           className="scroll-mt-6 border-y border-[var(--border-subtle)] bg-[var(--surface-card)]"
         >
           <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
-            <div className="max-w-2xl">
+            <div className="max-w-2xl" data-reveal>
               <p className={`text-sm font-semibold text-[var(--accent-600)] ${isAr ? '' : 'uppercase tracking-wider'}`}>
                 {t.howEyebrow}
               </p>
@@ -468,7 +552,7 @@ export const LandingPage: React.FC = () => {
               {t.steps.map(({ title, body }, i) => {
                 const Icon = stepIcons[i];
                 return (
-                  <li key={title}>
+                  <li key={i} data-reveal style={delay(i * 110)}>
                     <div className="flex items-center gap-3">
                       <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--primary-500)] text-white">
                         <Icon className="h-5 w-5" aria-hidden="true" />
@@ -488,6 +572,7 @@ export const LandingPage: React.FC = () => {
 
         <section aria-labelledby="cta-title" className="px-5 py-20 sm:px-8">
           <div
+            data-reveal
             className={`mx-auto max-w-6xl rounded-3xl border px-6 py-14 text-center sm:px-12 ${
               isDark ? 'border-transparent text-white' : 'border-[var(--border-subtle)] text-[var(--text-950)]'
             }`}
@@ -499,7 +584,7 @@ export const LandingPage: React.FC = () => {
             <p className={`mx-auto mt-4 max-w-xl text-base leading-relaxed ${heroMuted}`}>{t.ctaBody}</p>
             <Link
               to={primaryHref}
-              className={`mt-8 inline-flex h-12 items-center gap-2 rounded-xl px-6 text-sm font-semibold transition-colors ${solidBtn}`}
+              className={`group mt-8 inline-flex h-12 items-center gap-2 rounded-xl px-6 text-sm font-semibold transition-colors ${solidBtn}`}
             >
               {primaryLabel}
               {arrow}

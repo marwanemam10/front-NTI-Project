@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Logo } from './Logo';
+import { markSplashActive, markSplashDone } from '../../utils/splashSignal';
 
 const SPLASH_SESSION_KEY = 'raqeeb_splash_shown';
 
@@ -9,7 +10,9 @@ interface SplashScreenProps {
 
 export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
   const [shouldRender, setShouldRender] = useState<boolean>(() => {
-    return sessionStorage.getItem(SPLASH_SESSION_KEY) !== 'true';
+    const show = sessionStorage.getItem(SPLASH_SESSION_KEY) !== 'true';
+    if (show) markSplashActive();
+    return show;
   });
   const [isFadingOut, setIsFadingOut] = useState(false);
 
@@ -20,6 +23,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
 
     const fadeTimer = setTimeout(() => {
       setIsFadingOut(true);
+      markSplashDone();
     }, 2000);
 
     const removeTimer = setTimeout(() => {

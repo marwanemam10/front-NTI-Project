@@ -116,3 +116,76 @@
 .splash-progress {
   animation: splashProgress 1.95s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
+
+/* ---------- Landing page motion ----------
+   Entrance (hero) waits for .landing-ready; sections reveal on scroll via
+   [data-reveal] + .is-visible. --d sets a per-element stagger delay.
+   Ease-out curve: elements decelerate as they arrive. */
+@keyframes landing-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes landing-bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.landing-enter {
+  opacity: 0;
+}
+
+.landing-ready .landing-enter {
+  animation: landing-fade-up 700ms cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) both;
+}
+
+.landing-bar {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+[dir='rtl'] .landing-bar {
+  transform-origin: right center;
+}
+
+.landing-ready .landing-bar {
+  animation: landing-bar-grow 900ms cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) both;
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 700ms cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms),
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Reduced motion: show the final state immediately. */
+@media (prefers-reduced-motion: reduce) {
+  .landing-enter,
+  .landing-bar,
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}

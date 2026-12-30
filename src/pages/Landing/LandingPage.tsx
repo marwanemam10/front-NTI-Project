@@ -52,9 +52,9 @@ type Lang = 'en' | 'ar';
 const LANG_STORAGE_KEY = 'raqeeb_landing_lang';
 
 const HERO_BG_DARK =
-  'radial-gradient(circle at 15% 20%, rgba(52, 10, 14, 0.55) 0%, transparent 45%), radial-gradient(circle at 85% 75%, rgba(129, 129, 93, 0.18) 0%, transparent 45%), linear-gradient(155deg, #020c45 0%, #05114d 60%, #340A0E 100%)';
+  'radial-gradient(circle at 15% 20%, rgba(129, 129, 93, 0.16) 0%, transparent 45%), radial-gradient(circle at 85% 80%, rgba(2, 12, 69, 0.55) 0%, transparent 50%), linear-gradient(155deg, #340A0E 0%, #2a080b 55%, #12050a 100%)';
 const HERO_BG_LIGHT =
-  'radial-gradient(circle at 12% 15%, rgba(52, 10, 14, 0.07) 0%, transparent 45%), radial-gradient(circle at 88% 80%, rgba(129, 129, 93, 0.16) 0%, transparent 45%), linear-gradient(160deg, #ffffff 0%, #eef0f8 55%, #f3f1ea 100%)';
+  'radial-gradient(circle at 12% 15%, rgba(52, 10, 14, 0.07) 0%, transparent 45%), radial-gradient(circle at 88% 80%, rgba(129, 129, 93, 0.16) 0%, transparent 45%), linear-gradient(160deg, #ffffff 0%, #f9f0f1 55%, #f3f1ea 100%)';
 
 const featureIcons: LucideIcon[] = [ShieldCheck, SmilePlus, TicketCheck, Cpu, TriangleAlert, FileBarChart2];
 const stepIcons: LucideIcon[] = [Shuffle, BookOpenCheck, ClipboardCheck, Gauge];
@@ -227,10 +227,10 @@ const copy = {
 } as const;
 
 const sampleBars = [
-  { label: '90–100%', width: '72%', color: 'bg-[#4b61b8]' },
-  { label: '80–89%', width: '58%', color: 'bg-[#7a8ee0]' },
-  { label: '70–79%', width: '30%', color: 'bg-[#81815D]' },
-  { label: '50–69%', width: '20%', color: 'bg-[#b5b592]' },
+  { label: '90–100%', width: '72%', color: 'bg-[var(--success-solid)]' },
+  { label: '80–89%', width: '58%', color: 'bg-[var(--info-solid)]' },
+  { label: '70–79%', width: '30%', color: 'bg-[var(--text-400)]' },
+  { label: '50–69%', width: '20%', color: 'bg-[var(--warning-solid)]' },
   { label: 'below', width: '14%', color: 'bg-[var(--danger-solid)]' },
 ];
 
@@ -386,8 +386,8 @@ export const LandingPage: React.FC = () => {
     ? 'border-white/25 text-white hover:bg-white/10'
     : 'border-[var(--border-default)] bg-white/70 text-[var(--text-900)] hover:bg-white';
   const solidBtn = isDark
-    ? 'bg-white text-[#020c45] hover:bg-white/90'
-    : 'bg-[#020c45] text-white hover:bg-[#0b1654]';
+    ? 'bg-white text-[#340A0E] hover:bg-white/90'
+    : 'bg-[#340A0E] text-white hover:bg-[#4a1016]';
 
   return (
     <div
@@ -399,7 +399,7 @@ export const LandingPage: React.FC = () => {
     >
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#020c45]"
+        className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#340A0E]"
       >
         {t.skip}
       </a>

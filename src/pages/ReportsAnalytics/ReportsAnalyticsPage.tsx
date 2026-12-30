@@ -317,7 +317,7 @@ export const ReportsAnalyticsPage: React.FC = () => {
                         fontSize: '12px',
                       }}
                     />
-                    <Bar dataKey="count" name="Calls" fill={chart.navy} radius={[6, 6, 0, 0]} />
+                    <Bar dataKey="count" name="Calls" fill={chart.primary} radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -361,9 +361,9 @@ export const ReportsAnalyticsPage: React.FC = () => {
                       type="monotone"
                       dataKey="avgScore"
                       name="Avg Score (%)"
-                      stroke={chart.navy}
+                      stroke={chart.primary}
                       strokeWidth={2.5}
-                      dot={{ r: 4, fill: chart.olive }}
+                      dot={{ r: 4, fill: chart.secondary }}
                     />
                   </LineChart>
                 </ResponsiveContainer>

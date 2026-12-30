@@ -194,14 +194,14 @@ html {
     transform 120ms ease-out,
     box-shadow 300ms ease-out;
   box-shadow:
-    0 30px 60px -15px rgba(2, 12, 69, 0.35),
-    0 12px 24px -12px rgba(2, 12, 69, 0.25);
+    0 30px 60px -15px rgba(52, 10, 14, 0.35),
+    0 12px 24px -12px rgba(52, 10, 14, 0.25);
 }
 
 [data-theme='dark'] .tilt.is-tilting {
   box-shadow:
     0 30px 60px -15px rgba(0, 0, 0, 0.75),
-    0 0 0 1px rgba(122, 142, 224, 0.35);
+    0 0 0 1px rgba(201, 107, 116, 0.4);
 }
 
 .tilt-glare {
@@ -212,7 +212,7 @@ html {
   pointer-events: none;
   opacity: 0;
   transition: opacity 300ms ease-out;
-  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(122, 142, 224, 0.2), transparent 60%);
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(184, 112, 119, 0.22), transparent 60%);
 }
 
 [data-theme='dark'] .tilt-glare {
@@ -343,13 +343,13 @@ button:not(:disabled):active {
     box-shadow 300ms ease-out;
   /* !important: the cards set their resting shadow inline */
   box-shadow:
-    0 24px 48px -14px rgba(2, 12, 69, 0.35),
-    0 10px 20px -10px rgba(2, 12, 69, 0.25) !important;
+    0 24px 48px -14px rgba(52, 10, 14, 0.35),
+    0 10px 20px -10px rgba(52, 10, 14, 0.25) !important;
 }
 [data-theme='dark'] [data-tilt].is-tilting {
   box-shadow:
     0 24px 48px -14px rgba(0, 0, 0, 0.75),
-    0 0 0 1px rgba(122, 142, 224, 0.35) !important;
+    0 0 0 1px rgba(201, 107, 116, 0.4) !important;
 }
 [data-tilt]::after {
   content: '';
@@ -360,7 +360,7 @@ button:not(:disabled):active {
   pointer-events: none;
   opacity: 0;
   transition: opacity 300ms ease-out;
-  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(122, 142, 224, 0.2), transparent 60%);
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(184, 112, 119, 0.22), transparent 60%);
 }
 [data-theme='dark'] [data-tilt]::after {
   background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.12), transparent 60%);

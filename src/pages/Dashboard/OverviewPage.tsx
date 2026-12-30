@@ -311,12 +311,12 @@ export const OverviewPage: React.FC = () => {
               <AreaChart data={timeSeriesData} margin={{ top: 10, right: 12, left: -16, bottom: 0 }}>
                 <defs>
                   <linearGradient id="colorAnalyzed" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor={chart.navy} stopOpacity={0.35} />
-                    <stop offset="95%" stopColor={chart.navy} stopOpacity={0.02} />
+                    <stop offset="5%" stopColor={chart.primary} stopOpacity={0.35} />
+                    <stop offset="95%" stopColor={chart.primary} stopOpacity={0.02} />
                   </linearGradient>
                   <linearGradient id="colorPending" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor={chart.olive} stopOpacity={0.35} />
-                    <stop offset="95%" stopColor={chart.olive} stopOpacity={0.02} />
+                    <stop offset="5%" stopColor={chart.secondary} stopOpacity={0.35} />
+                    <stop offset="95%" stopColor={chart.secondary} stopOpacity={0.02} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" vertical={false} />
@@ -345,7 +345,7 @@ export const OverviewPage: React.FC = () => {
                   type="monotone"
                   dataKey="analyzed"
                   name="Analyzed Calls"
-                  stroke={chart.navy}
+                  stroke={chart.primary}
                   strokeWidth={2.2}
                   fillOpacity={1}
                   fill="url(#colorAnalyzed)"
@@ -354,7 +354,7 @@ export const OverviewPage: React.FC = () => {
                   type="monotone"
                   dataKey="pending"
                   name="Pending / Processing"
-                  stroke={chart.olive}
+                  stroke={chart.secondary}
                   strokeWidth={2}
                   fillOpacity={1}
                   fill="url(#colorPending)"
@@ -387,24 +387,24 @@ export const OverviewPage: React.FC = () => {
               >
                 <defs>
                   <linearGradient id="qdGrad0" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor={chart.navy} />
-                    <stop offset="100%" stopColor={chart.navyMid} />
+                    <stop offset="0%" stopColor={chart.tiers.excellent[0]} />
+                    <stop offset="100%" stopColor={chart.tiers.excellent[1]} />
                   </linearGradient>
                   <linearGradient id="qdGrad1" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor={chart.navyDeep} />
-                    <stop offset="100%" stopColor={chart.navySoft} />
+                    <stop offset="0%" stopColor={chart.tiers.good[0]} />
+                    <stop offset="100%" stopColor={chart.tiers.good[1]} />
                   </linearGradient>
                   <linearGradient id="qdGrad2" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor={chart.navySoft} />
-                    <stop offset="100%" stopColor={chart.olive} />
+                    <stop offset="0%" stopColor={chart.tiers.fair[0]} />
+                    <stop offset="100%" stopColor={chart.tiers.fair[1]} />
                   </linearGradient>
                   <linearGradient id="qdGrad3" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor={chart.oliveDeep} />
-                    <stop offset="100%" stopColor={chart.oliveSoft} />
+                    <stop offset="0%" stopColor={chart.tiers.attention[0]} />
+                    <stop offset="100%" stopColor={chart.tiers.attention[1]} />
                   </linearGradient>
                   <linearGradient id="qdGrad4" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor={chart.burgundy} />
-                    <stop offset="100%" stopColor={chart.burgundySoft} />
+                    <stop offset="0%" stopColor={chart.tiers.low[0]} />
+                    <stop offset="100%" stopColor={chart.tiers.low[1]} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" horizontal={false} />

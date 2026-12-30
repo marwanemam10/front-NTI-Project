@@ -8,7 +8,7 @@ export function exportMonthlyReportPdf(report: MonthlyReport): void {
   const pageWidth = doc.internal.pageSize.getWidth();
 
   // Header bar
-  doc.setFillColor(2, 12, 69); // Deep Navy #020c45
+  doc.setFillColor(52, 10, 14); // Burgundy #340A0E (brand primary)
   doc.rect(0, 0, pageWidth, 82, 'F');
 
   doc.setTextColor(255, 255, 255);
@@ -40,7 +40,7 @@ export function exportMonthlyReportPdf(report: MonthlyReport): void {
       ],
     ],
     theme: 'grid',
-    headStyles: { fillColor: [2, 12, 69], textColor: 255, fontSize: 9 },
+    headStyles: { fillColor: [52, 10, 14], textColor: 255, fontSize: 9 },
     bodyStyles: { fontSize: 10, fontStyle: 'bold' },
     margin: { left: 40, right: 40 },
   });
@@ -118,7 +118,7 @@ export function exportWeeklyEmployeePdf(report: WeeklyEmployeeReport): void {
   const doc = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4' });
   const pageWidth = doc.internal.pageSize.getWidth();
 
-  doc.setFillColor(2, 12, 69);
+  doc.setFillColor(52, 10, 14);
   doc.rect(0, 0, pageWidth, 82, 'F');
 
   doc.setTextColor(255, 255, 255);
@@ -149,7 +149,7 @@ export function exportWeeklyEmployeePdf(report: WeeklyEmployeeReport): void {
       ],
     ],
     theme: 'grid',
-    headStyles: { fillColor: [2, 12, 69], textColor: 255, fontSize: 9 },
+    headStyles: { fillColor: [52, 10, 14], textColor: 255, fontSize: 9 },
     bodyStyles: { fontSize: 9, fontStyle: 'bold' },
     margin: { left: 40, right: 40 },
   });

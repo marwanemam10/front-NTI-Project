@@ -40,6 +40,34 @@
   .overflow-x-auto > table td:last-child {
     padding-right: 0;
   }
+
+  /* Tailwind v4 resets buttons to the default cursor; show a pointer on
+     anything clickable. */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  select,
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+
+  /* Visible keyboard focus ring on every control (mouse clicks don't show it). */
+  :focus-visible {
+    outline: 2px solid var(--primary-500);
+    outline-offset: 2px;
+  }
+}
+
+/* Respect the OS "reduce motion" setting. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Custom subtle scrollbars */

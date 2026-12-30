@@ -4,7 +4,7 @@
   --text-100: #e6e7eb;
   --text-200: #d1d4dc;
   --text-300: #b2b7c4;
-  --text-400: #878ea0;
+  --text-400: #646b7d; /* was #878ea0: raised to ~4.5:1 contrast */
   --text-500: #5f6678;
   --text-600: #484e5e;
   --text-700: #343947;
@@ -81,7 +81,7 @@
   --text-100: #11141c;
   --text-200: #212530;
   --text-300: #343947;
-  --text-400: #5f6678;
+  --text-400: #838a9d; /* was #5f6678: raised to ~4.5:1 contrast */
   --text-500: #878ea0;
   --text-600: #a8aebf;
   --text-700: #c6cbd8;
@@ -107,7 +107,7 @@
   --primary-200: #1b2a6e;
   --primary-300: #2d4094;
   --primary-400: #4b61b8;
-  --primary-500: #020c45;
+  --primary-500: #5468c0; /* was #020c45, which was invisible on dark surfaces */
   --primary-600: #7a8ee0;
   --primary-700: #9aaae8;
   --primary-800: #bcc7f2;

@@ -22,6 +22,7 @@ import { Logo } from '../../components/common/Logo';
 import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
 import { onSplashDone } from '../../utils/splashSignal';
+import { Tilt } from './Tilt';
 
 /** Inline style that sets the stagger delay used by the landing animations. */
 const delay = (ms: number) => ({ '--d': `${ms}ms` }) as React.CSSProperties;
@@ -230,7 +231,7 @@ const sampleBars = [
   { label: '80–89%', width: '58%', color: 'bg-[#7a8ee0]' },
   { label: '70–79%', width: '30%', color: 'bg-[#81815D]' },
   { label: '50–69%', width: '20%', color: 'bg-[#b5b592]' },
-  { label: 'below', width: '14%', color: 'bg-[#c2414d]' },
+  { label: 'below', width: '14%', color: 'bg-[var(--danger-solid)]' },
 ];
 
 function readInitialLang(): Lang {
@@ -310,7 +311,7 @@ const ProductPreview: React.FC<{ isDark: boolean; ready: boolean; t: (typeof cop
         </div>
         <span
           className={`rounded-full px-2 py-0.5 font-semibold ${
-            isDark ? 'bg-[#c2414d]/25 text-[#ffb3ba]' : 'bg-[#fde8ea] text-[#a3202d]'
+            'bg-[var(--danger-bg)] text-[var(--danger-fg)]'
           }`}
           dir="ltr"
         >
@@ -417,7 +418,7 @@ export const LandingPage: React.FC = () => {
             </a>
             <button
               onClick={() => setLang(isAr ? 'en' : 'ar')}
-              className={`inline-flex h-11 items-center gap-1.5 rounded-xl border px-3 text-sm font-semibold transition-colors ${ghostBtn}`}
+              className={`inline-flex h-11 items-center gap-1.5 rounded-xl border px-3 text-sm font-semibold transition duration-200 ease-out hover:scale-105 hover:shadow-xl active:scale-95 motion-reduce:hover:scale-100 ${ghostBtn}`}
               aria-label={t.switchLangLabel}
               lang={isAr ? 'en' : 'ar'}
             >
@@ -426,7 +427,7 @@ export const LandingPage: React.FC = () => {
             </button>
             <button
               onClick={toggleTheme}
-              className={`flex h-11 w-11 items-center justify-center rounded-xl border transition-colors ${ghostBtn}`}
+              className={`flex h-11 w-11 items-center justify-center rounded-xl border transition duration-200 ease-out hover:scale-105 hover:shadow-xl active:scale-95 motion-reduce:hover:scale-100 ${ghostBtn}`}
               aria-label={isDark ? t.themeToLight : t.themeToDark}
             >
               {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
@@ -463,14 +464,14 @@ export const LandingPage: React.FC = () => {
             <div style={delay(270)} className="landing-enter mt-8 flex flex-wrap gap-3">
               <Link
                 to={primaryHref}
-                className={`group inline-flex h-12 items-center gap-2 rounded-xl px-5 text-sm font-semibold transition-colors ${solidBtn}`}
+                className={`group inline-flex h-12 items-center gap-2 rounded-xl px-5 text-sm font-semibold transition duration-200 ease-out hover:scale-105 hover:shadow-xl active:scale-95 motion-reduce:hover:scale-100 ${solidBtn}`}
               >
                 {primaryLabel}
                 {arrow}
               </Link>
               <a
                 href="#how-it-works"
-                className={`inline-flex h-12 items-center rounded-xl border px-5 text-sm font-semibold transition-colors ${ghostBtn}`}
+                className={`inline-flex h-12 items-center rounded-xl border px-5 text-sm font-semibold transition duration-200 ease-out hover:scale-105 hover:shadow-xl active:scale-95 motion-reduce:hover:scale-100 ${ghostBtn}`}
               >
                 {t.ctaHow}
               </a>
@@ -478,22 +479,26 @@ export const LandingPage: React.FC = () => {
           </div>
 
           <div className="flex justify-center lg:justify-end">
-            <ProductPreview isDark={isDark} ready={ready} t={t.preview} />
+            <Tilt max={8} scale={1.04} className="w-full max-w-md rounded-2xl">
+              <ProductPreview isDark={isDark} ready={ready} t={t.preview} />
+            </Tilt>
           </div>
         </div>
       </header>
 
       <main id="main">
         <section aria-label={t.highlightsLabel} className="border-y border-[var(--border-subtle)] bg-[var(--surface-card)]">
-          <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-5 py-10 sm:px-8 lg:grid-cols-4">
+          <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-2 px-5 py-6 sm:px-8 lg:grid-cols-4">
             {t.highlights.map((h, i) => (
               <div key={i} data-reveal style={delay(i * 80)}>
-                <dt className="sr-only">{h.label}</dt>
-                <dd className="text-2xl font-bold text-[var(--text-950)] sm:text-3xl">
-                  {/* Isolate so "100%" and "< 50%" keep their order in Arabic */}
-                  <bdi dir="ltr">{h.value}</bdi>
-                </dd>
-                <dd className="mt-1 text-sm text-[var(--text-600)]">{h.label}</dd>
+                <Tilt max={14} scale={1.08} className="rounded-2xl p-4 hover:bg-[var(--surface-page)]">
+                  <dt className="sr-only">{h.label}</dt>
+                  <dd className="tilt-pop text-2xl font-bold text-[var(--text-950)] sm:text-3xl">
+                    {/* Isolate so "100%" and "< 50%" keep their order in Arabic */}
+                    <bdi dir="ltr">{h.value}</bdi>
+                  </dd>
+                  <dd className="tilt-pop-sm mt-1 text-sm text-[var(--text-600)]">{h.label}</dd>
+                </Tilt>
               </div>
             ))}
           </dl>
@@ -516,16 +521,16 @@ export const LandingPage: React.FC = () => {
                 const Icon = featureIcons[i];
                 return (
                   <div key={i} data-reveal style={delay((i % 3) * 90)}>
-                  <article
-                    className="group h-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 transition duration-300 ease-out hover:-translate-y-1 hover:border-[var(--border-default)] hover:shadow-lg"
-                    style={{ boxShadow: 'var(--shadow-card)' }}
+                  <Tilt
+                    as="article"
+                    className="landing-card h-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6"
                   >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--primary-50)] text-[var(--primary-500)] transition-transform duration-300 ease-out group-hover:scale-110">
+                    <div className="tilt-pop flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--primary-50)] text-[var(--primary-500)]">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
-                    <h3 className="mt-4 text-base font-semibold text-[var(--text-950)]">{title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[var(--text-600)]">{body}</p>
-                  </article>
+                    <h3 className="tilt-pop-sm mt-4 text-base font-semibold text-[var(--text-950)]">{title}</h3>
+                    <p className="tilt-pop-sm mt-2 text-sm leading-relaxed text-[var(--text-600)]">{body}</p>
+                  </Tilt>
                   </div>
                 );
               })}
@@ -548,12 +553,13 @@ export const LandingPage: React.FC = () => {
               </h2>
             </div>
 
-            <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {t.steps.map(({ title, body }, i) => {
                 const Icon = stepIcons[i];
                 return (
                   <li key={i} data-reveal style={delay(i * 110)}>
-                    <div className="flex items-center gap-3">
+                    <Tilt className="h-full rounded-2xl border border-transparent p-5 hover:border-[var(--border-subtle)] hover:bg-[var(--surface-page)]">
+                    <div className="tilt-pop flex items-center gap-3">
                       <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--primary-500)] text-white">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </span>
@@ -561,8 +567,9 @@ export const LandingPage: React.FC = () => {
                         {t.stepLabel} {i + 1}
                       </span>
                     </div>
-                    <h3 className="mt-4 text-lg font-semibold text-[var(--text-950)]">{title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[var(--text-600)]">{body}</p>
+                    <h3 className="tilt-pop-sm mt-4 text-lg font-semibold text-[var(--text-950)]">{title}</h3>
+                    <p className="tilt-pop-sm mt-2 text-sm leading-relaxed text-[var(--text-600)]">{body}</p>
+                    </Tilt>
                   </li>
                 );
               })}
@@ -571,24 +578,27 @@ export const LandingPage: React.FC = () => {
         </section>
 
         <section aria-labelledby="cta-title" className="px-5 py-20 sm:px-8">
-          <div
-            data-reveal
-            className={`mx-auto max-w-6xl rounded-3xl border px-6 py-14 text-center sm:px-12 ${
+          <div data-reveal className="mx-auto max-w-6xl">
+          <Tilt
+            max={4}
+            scale={1.02}
+            className={`rounded-3xl border px-6 py-14 text-center sm:px-12 ${
               isDark ? 'border-transparent text-white' : 'border-[var(--border-subtle)] text-[var(--text-950)]'
             }`}
             style={{ background: isDark ? HERO_BG_DARK : HERO_BG_LIGHT }}
           >
-            <h2 id="cta-title" className="text-3xl font-bold tracking-tight">
+            <h2 id="cta-title" className="tilt-pop-sm text-3xl font-bold tracking-tight">
               {t.ctaTitle}
             </h2>
-            <p className={`mx-auto mt-4 max-w-xl text-base leading-relaxed ${heroMuted}`}>{t.ctaBody}</p>
+            <p className={`tilt-pop-sm mx-auto mt-4 max-w-xl text-base leading-relaxed ${heroMuted}`}>{t.ctaBody}</p>
             <Link
               to={primaryHref}
-              className={`group mt-8 inline-flex h-12 items-center gap-2 rounded-xl px-6 text-sm font-semibold transition-colors ${solidBtn}`}
+              className={`tilt-pop group mt-8 inline-flex h-12 items-center gap-2 rounded-xl px-6 text-sm font-semibold transition duration-200 ease-out hover:scale-105 hover:shadow-xl active:scale-95 motion-reduce:hover:scale-100 ${solidBtn}`}
             >
               {primaryLabel}
               {arrow}
             </Link>
+          </Tilt>
           </div>
         </section>
       </main>

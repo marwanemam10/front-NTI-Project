@@ -32,10 +32,14 @@ import { mockEmployees } from '../../data/mockEmployees';
 import { exportMonthlyReportPdf, exportWeeklyEmployeePdf } from '../../utils/pdfExport';
 import { useToast } from '../../context/ToastContext';
 import { formatShortDate, getScoreBadgeClasses } from '../../utils/formatters';
+import { useTheme } from '../../context/ThemeContext';
+import { getChartColors } from '../../utils/chartColors';
 
 type ReportType = 'monthly' | 'weekly';
 
 export const ReportsAnalyticsPage: React.FC = () => {
+  const { theme } = useTheme();
+  const chart = getChartColors(theme);
   const { addToast } = useToast();
 
   const [reportType, setReportType] = useState<ReportType>('monthly');
@@ -265,7 +269,7 @@ export const ReportsAnalyticsPage: React.FC = () => {
               </div>
               <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-page)] p-4">
                 <span className="text-xs text-[var(--text-500)]">Prior Month Comparison</span>
-                <p className="mt-1.5 text-2xl font-bold text-emerald-600 dark:text-emerald-400">
+                <p className="mt-1.5 text-2xl font-bold text-[var(--success-fg)]">
                   +
                   {(
                     activeMonthlyReport.organizationAverageScore -
@@ -313,7 +317,7 @@ export const ReportsAnalyticsPage: React.FC = () => {
                         fontSize: '12px',
                       }}
                     />
-                    <Bar dataKey="count" name="Calls" fill="#020c45" radius={[6, 6, 0, 0]} />
+                    <Bar dataKey="count" name="Calls" fill={chart.navy} radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -357,9 +361,9 @@ export const ReportsAnalyticsPage: React.FC = () => {
                       type="monotone"
                       dataKey="avgScore"
                       name="Avg Score (%)"
-                      stroke="#020c45"
+                      stroke={chart.navy}
                       strokeWidth={2.5}
-                      dot={{ r: 4, fill: '#81815D' }}
+                      dot={{ r: 4, fill: chart.olive }}
                     />
                   </LineChart>
                 </ResponsiveContainer>
@@ -374,7 +378,7 @@ export const ReportsAnalyticsPage: React.FC = () => {
               style={{ boxShadow: 'var(--shadow-card)' }}
             >
               <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-[var(--text-950)]">
-                <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                <CheckCircle2 className="h-4 w-4 text-[var(--success-fg)]" />
                 Best-Performing Employees
               </h3>
               <div className="divide-y divide-[var(--border-subtle)] text-xs">
@@ -408,7 +412,7 @@ export const ReportsAnalyticsPage: React.FC = () => {
               style={{ boxShadow: 'var(--shadow-card)' }}
             >
               <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-[var(--text-950)]">
-                <AlertTriangle className="h-4 w-4 text-amber-500" />
+                <AlertTriangle className="h-4 w-4 text-[var(--warning-fg)]" />
                 Employees Requiring Improvement
               </h3>
               <div className="divide-y divide-[var(--border-subtle)] text-xs">
@@ -461,9 +465,9 @@ export const ReportsAnalyticsPage: React.FC = () => {
                       <span
                         className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                           item.impact === 'High'
-                            ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400'
+                            ? 'bg-[var(--danger-bg)] text-[var(--danger-fg)]'
                             : item.impact === 'Medium'
-                              ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
+                              ? 'bg-[var(--warning-bg)] text-[var(--warning-fg)]'
                               : 'bg-[var(--surface-muted)] text-[var(--text-600)]'
                         }`}
                       >
@@ -545,12 +549,12 @@ export const ReportsAnalyticsPage: React.FC = () => {
                 <span className="text-xs text-[var(--text-500)]">Performance Trend</span>
                 <div className="mt-2 flex items-center gap-1.5 text-base font-bold">
                   {activeWeeklyReport.trend === 'up' && (
-                    <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
+                    <span className="inline-flex items-center gap-1 text-[var(--success-fg)]">
                       <TrendingUp className="h-5 w-5" /> Improving
                     </span>
                   )}
                   {activeWeeklyReport.trend === 'down' && (
-                    <span className="inline-flex items-center gap-1 text-rose-600 dark:text-rose-400">
+                    <span className="inline-flex items-center gap-1 text-[var(--danger-fg)]">
                       <TrendingDown className="h-5 w-5" /> Declining
                     </span>
                   )}
@@ -570,14 +574,14 @@ export const ReportsAnalyticsPage: React.FC = () => {
               style={{ boxShadow: 'var(--shadow-card)' }}
             >
               <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-[var(--text-950)]">
-                <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                <CheckCircle2 className="h-4 w-4 text-[var(--success-fg)]" />
                 Strengths
               </h3>
               <ul className="space-y-2 text-xs text-[var(--text-700)]">
                 {activeWeeklyReport.strengths.map((s, idx) => (
                   <li
                     key={idx}
-                    className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-3"
+                    className="rounded-xl border border-[var(--success-border)] bg-[var(--success-bg)] p-3"
                   >
                     {s}
                   </li>
@@ -590,14 +594,14 @@ export const ReportsAnalyticsPage: React.FC = () => {
               style={{ boxShadow: 'var(--shadow-card)' }}
             >
               <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-[var(--text-950)]">
-                <AlertTriangle className="h-4 w-4 text-amber-500" />
+                <AlertTriangle className="h-4 w-4 text-[var(--warning-fg)]" />
                 Areas Requiring Improvement
               </h3>
               <ul className="space-y-2 text-xs text-[var(--text-700)]">
                 {activeWeeklyReport.areasForImprovement.map((a, idx) => (
                   <li
                     key={idx}
-                    className="rounded-xl border border-amber-500/25 bg-amber-500/5 p-3"
+                    className="rounded-xl border border-[var(--warning-border)] bg-[var(--warning-bg)] p-3"
                   >
                     {a}
                   </li>

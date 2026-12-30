@@ -183,7 +183,7 @@ export const LowScoreCallsPage: React.FC = () => {
         >
           <div className="flex items-center justify-between text-xs font-medium text-[var(--text-600)]">
             <span>Total Low-Score Calls</span>
-            <AlertTriangle className="h-4 w-4 text-rose-500" />
+            <AlertTriangle className="h-4 w-4 text-[var(--danger-fg)]" />
           </div>
           <p className="mt-2 text-2xl font-bold text-[var(--text-950)]">{overviewStats.total}</p>
           <p className="mt-1 text-[11px] text-[var(--text-500)]">Strictly below 50% threshold</p>
@@ -195,9 +195,9 @@ export const LowScoreCallsPage: React.FC = () => {
         >
           <div className="flex items-center justify-between text-xs font-medium text-[var(--text-600)]">
             <span>New Requiring Review</span>
-            <ClipboardCheck className="h-4 w-4 text-amber-500" />
+            <ClipboardCheck className="h-4 w-4 text-[var(--warning-fg)]" />
           </div>
-          <p className="mt-2 text-2xl font-bold text-rose-600 dark:text-rose-400">
+          <p className="mt-2 text-2xl font-bold text-[var(--danger-fg)]">
             {overviewStats.pendingReview}
           </p>
           <p className="mt-1 text-[11px] text-[var(--text-500)]">Pending Review status</p>
@@ -209,9 +209,9 @@ export const LowScoreCallsPage: React.FC = () => {
         >
           <div className="flex items-center justify-between text-xs font-medium text-[var(--text-600)]">
             <span>Reviewed Calls</span>
-            <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+            <CheckCircle2 className="h-4 w-4 text-[var(--success-fg)]" />
           </div>
-          <p className="mt-2 text-2xl font-bold text-emerald-600 dark:text-emerald-400">
+          <p className="mt-2 text-2xl font-bold text-[var(--success-fg)]">
             {overviewStats.reviewed}
           </p>
           <p className="mt-1 text-[11px] text-[var(--text-500)]">QC audit completed</p>
@@ -555,7 +555,7 @@ export const LowScoreCallsPage: React.FC = () => {
                     </h3>
                   </div>
                   {selectedCall.reviewComment && (
-                    <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+                    <span className="text-[11px] font-medium text-[var(--success-fg)]">
                       Saved
                     </span>
                   )}

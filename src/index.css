@@ -179,6 +179,67 @@ html {
   scroll-behavior: smooth;
 }
 
+/* 3D pop-out hover (see src/pages/Landing/Tilt.tsx). */
+.tilt {
+  position: relative;
+  transform-style: preserve-3d;
+  transition:
+    transform 500ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 300ms ease-out;
+}
+
+.tilt.is-tilting {
+  z-index: 2;
+  transition:
+    transform 120ms ease-out,
+    box-shadow 300ms ease-out;
+  box-shadow:
+    0 30px 60px -15px rgba(2, 12, 69, 0.35),
+    0 12px 24px -12px rgba(2, 12, 69, 0.25);
+}
+
+[data-theme='dark'] .tilt.is-tilting {
+  box-shadow:
+    0 30px 60px -15px rgba(0, 0, 0, 0.75),
+    0 0 0 1px rgba(122, 142, 224, 0.35);
+}
+
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1; /* behind the content, above the card background while tilting */
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(122, 142, 224, 0.2), transparent 60%);
+}
+
+[data-theme='dark'] .tilt-glare {
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.12), transparent 60%);
+}
+
+.tilt.is-tilting .tilt-glare {
+  opacity: 1;
+}
+
+.tilt-pop,
+.tilt-pop-sm {
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tilt.is-tilting .tilt-pop {
+  transform: translateZ(45px);
+}
+
+.tilt.is-tilting .tilt-pop-sm {
+  transform: translateZ(22px);
+}
+
+.landing-card {
+  box-shadow: var(--shadow-card);
+}
+
 /* Reduced motion: show the final state immediately. */
 @media (prefers-reduced-motion: reduce) {
   .landing-enter,

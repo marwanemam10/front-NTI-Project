@@ -224,7 +224,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu, onLogout }) =>
               </div>
               <button
                 onClick={onLogout}
-                className="mt-1 flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-500/10"
+                className="mt-1 flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-[var(--danger-fg)] hover:bg-[var(--danger-bg)]"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 Sign out of Admin Console

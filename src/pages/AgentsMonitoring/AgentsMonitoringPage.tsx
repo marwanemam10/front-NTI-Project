@@ -25,9 +25,9 @@ function getStageStatusStyles(status: WorkflowStageStatus) {
   switch (status) {
     case 'Completed':
       return {
-        border: 'border-emerald-500/35 bg-emerald-500/8',
-        badge: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300',
-        dot: 'bg-emerald-500',
+        border: 'border-[var(--success-border)] bg-[var(--success-bg)]',
+        badge: 'bg-[var(--success-bg)] text-[var(--success-fg)]',
+        dot: 'bg-[var(--success-solid)]',
       };
     case 'Currently Running':
       return {
@@ -37,9 +37,9 @@ function getStageStatusStyles(status: WorkflowStageStatus) {
       };
     case 'Failed':
       return {
-        border: 'border-rose-500/40 bg-rose-500/10',
-        badge: 'bg-rose-500/15 text-rose-700 dark:text-rose-300',
-        dot: 'bg-rose-500',
+        border: 'border-[var(--danger-border)] bg-[var(--danger-bg)]',
+        badge: 'bg-[var(--danger-bg)] text-[var(--danger-fg)]',
+        dot: 'bg-[var(--danger-solid)]',
       };
     default:
       return {
@@ -310,7 +310,7 @@ export const AgentsMonitoringPage: React.FC = () => {
         >
           <div className="flex items-center justify-between text-xs font-medium text-[var(--text-600)]">
             <span>Completed Calls</span>
-            <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+            <CheckCircle2 className="h-4 w-4 text-[var(--success-fg)]" />
           </div>
           <p className="mt-2 text-2xl font-bold text-[var(--text-950)]">{stats.completedCount}</p>
           <p className="mt-1 text-[11px] text-[var(--text-500)]">Evaluated & scored</p>
@@ -322,9 +322,9 @@ export const AgentsMonitoringPage: React.FC = () => {
         >
           <div className="flex items-center justify-between text-xs font-medium text-[var(--text-600)]">
             <span>Failed Calls</span>
-            <AlertCircle className="h-4 w-4 text-rose-500" />
+            <AlertCircle className="h-4 w-4 text-[var(--danger-fg)]" />
           </div>
-          <p className="mt-2 text-2xl font-bold text-rose-600 dark:text-rose-400">
+          <p className="mt-2 text-2xl font-bold text-[var(--danger-fg)]">
             {stats.failedCount}
           </p>
           <p className="mt-1 text-[11px] text-[var(--text-500)]">ASR / SOP / Timeout errors</p>
@@ -418,7 +418,7 @@ export const AgentsMonitoringPage: React.FC = () => {
           </div>
           <div className="flex flex-wrap items-center gap-3 text-[11px]">
             <span className="inline-flex items-center gap-1.5 text-[var(--text-600)]">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" /> Completed
+              <span className="h-2 w-2 rounded-full bg-[var(--success-solid)]" /> Completed
             </span>
             <span className="inline-flex items-center gap-1.5 text-[var(--text-600)]">
               <span className="h-2 w-2 rounded-full bg-[var(--primary-500)]" /> Currently Running
@@ -427,7 +427,7 @@ export const AgentsMonitoringPage: React.FC = () => {
               <span className="h-2 w-2 rounded-full bg-[var(--text-400)]" /> Waiting
             </span>
             <span className="inline-flex items-center gap-1.5 text-[var(--text-600)]">
-              <span className="h-2 w-2 rounded-full bg-rose-500" /> Failed
+              <span className="h-2 w-2 rounded-full bg-[var(--danger-solid)]" /> Failed
             </span>
           </div>
         </div>
@@ -585,7 +585,7 @@ export const AgentsMonitoringPage: React.FC = () => {
                       {formatDuration((idx + 1) * 42)}
                     </td>
                     <td className="py-2.5 text-right">
-                      <span className="inline-flex items-center rounded-full border border-amber-500/25 bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-300">
+                      <span className="inline-flex items-center rounded-full border border-[var(--warning-border)] bg-[var(--warning-bg)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--warning-fg)]">
                         Pending
                       </span>
                     </td>
@@ -619,11 +619,11 @@ export const AgentsMonitoringPage: React.FC = () => {
             {logs.map((log) => {
               const badgeColor =
                 log.level === 'success'
-                  ? 'border-emerald-500/25 bg-emerald-500/8'
+                  ? 'border-[var(--success-border)] bg-[var(--success-bg)]'
                   : log.level === 'error'
-                    ? 'border-rose-500/30 bg-rose-500/10'
+                    ? 'border-[var(--danger-border)] bg-[var(--danger-bg)]'
                     : log.level === 'warning'
-                      ? 'border-amber-500/30 bg-amber-500/10'
+                      ? 'border-[var(--warning-border)] bg-[var(--warning-bg)]'
                       : 'border-[var(--border-subtle)] bg-[var(--surface-page)]';
 
               return (

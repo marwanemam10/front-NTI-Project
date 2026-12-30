@@ -27,9 +27,9 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   );
 
   const iconMap = {
-    success: <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />,
-    error: <AlertCircle className="h-4 w-4 text-rose-500 shrink-0" />,
-    warning: <AlertTriangle className="h-4 w-4 text-amber-500 shrink-0" />,
+    success: <CheckCircle2 className="h-4 w-4 text-[var(--success-fg)] shrink-0" />,
+    error: <AlertCircle className="h-4 w-4 text-[var(--danger-fg)] shrink-0" />,
+    warning: <AlertTriangle className="h-4 w-4 text-[var(--warning-fg)] shrink-0" />,
     info: <Info className="h-4 w-4 text-[var(--primary-500)] shrink-0" />,
   };
 

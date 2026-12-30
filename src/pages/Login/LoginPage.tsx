@@ -110,7 +110,7 @@ export const LoginPage: React.FC = () => {
             {error && (
               <div
                 role="alert"
-                className="mb-5 flex items-start gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-700 dark:text-rose-300"
+                className="mb-5 flex items-start gap-2.5 rounded-xl border border-[var(--danger-border)] bg-[var(--danger-bg)] p-3 text-xs text-[var(--danger-fg)]"
               >
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>{error}</span>
@@ -139,13 +139,13 @@ export const LoginPage: React.FC = () => {
                     placeholder="admin@raqeeb.ai"
                     className={`w-full rounded-xl border bg-[var(--surface-page)] py-2.5 pl-10 pr-3 text-sm text-[var(--text-950)] placeholder:text-[var(--text-400)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-500)]/30 ${
                       fieldErrors.email
-                        ? 'border-rose-500'
+                        ? 'border-[var(--danger-border)]'
                         : 'border-[var(--border-default)] focus:border-[var(--primary-500)]'
                     }`}
                   />
                 </div>
                 {fieldErrors.email && (
-                  <p className="mt-1 text-xs text-rose-600">{fieldErrors.email}</p>
+                  <p className="mt-1 text-xs text-[var(--danger-fg)]">{fieldErrors.email}</p>
                 )}
               </div>
 
@@ -171,7 +171,7 @@ export const LoginPage: React.FC = () => {
                     placeholder="Enter administrator password"
                     className={`w-full rounded-xl border bg-[var(--surface-page)] py-2.5 pl-10 pr-10 text-sm text-[var(--text-950)] placeholder:text-[var(--text-400)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-500)]/30 ${
                       fieldErrors.password
-                        ? 'border-rose-500'
+                        ? 'border-[var(--danger-border)]'
                         : 'border-[var(--border-default)] focus:border-[var(--primary-500)]'
                     }`}
                   />
@@ -185,7 +185,7 @@ export const LoginPage: React.FC = () => {
                   </button>
                 </div>
                 {fieldErrors.password && (
-                  <p className="mt-1 text-xs text-rose-600">{fieldErrors.password}</p>
+                  <p className="mt-1 text-xs text-[var(--danger-fg)]">{fieldErrors.password}</p>
                 )}
               </div>
 

@@ -30,10 +30,14 @@ import { useAppData } from '../../context/AppDataContext';
 import { mockEmployees } from '../../data/mockEmployees';
 import { AnalysisStatusBadge } from '../../components/common/StatusBadge';
 import { formatCallDate, getScoreBadgeClasses } from '../../utils/formatters';
+import { useTheme } from '../../context/ThemeContext';
+import { getChartColors } from '../../utils/chartColors';
 
 type PeriodDays = 7 | 30 | 90;
 
 export const OverviewPage: React.FC = () => {
+  const { theme } = useTheme();
+  const chart = getChartColors(theme);
   const { calls } = useAppData();
   const navigate = useNavigate();
 
@@ -196,7 +200,7 @@ export const OverviewPage: React.FC = () => {
       sub: `${kpis.total > 0 ? Math.round((kpis.analyzed / kpis.total) * 100) : 0}% completion rate`,
       trend: 'Deterministic scored',
       icon: CheckCircle2,
-      accent: 'bg-emerald-500/12 text-emerald-600 dark:text-emerald-400',
+      accent: 'bg-[var(--success-bg)] text-[var(--success-fg)]',
     },
     {
       title: 'Pending Calls',
@@ -204,7 +208,7 @@ export const OverviewPage: React.FC = () => {
       sub: 'Waiting in AI queue',
       trend: 'Avg wait ~4m',
       icon: Clock,
-      accent: 'bg-amber-500/12 text-amber-600 dark:text-amber-400',
+      accent: 'bg-[var(--warning-bg)] text-[var(--warning-fg)]',
       onClick: () => navigate('/agents-monitoring'),
     },
     {
@@ -230,7 +234,7 @@ export const OverviewPage: React.FC = () => {
       sub: 'Strictly below 50%',
       trend: 'Requires QC review',
       icon: AlertTriangle,
-      accent: 'bg-rose-500/12 text-rose-600 dark:text-rose-400',
+      accent: 'bg-[var(--danger-bg)] text-[var(--danger-fg)]',
       onClick: () => navigate('/low-score-calls'),
     },
   ];
@@ -307,12 +311,12 @@ export const OverviewPage: React.FC = () => {
               <AreaChart data={timeSeriesData} margin={{ top: 10, right: 12, left: -16, bottom: 0 }}>
                 <defs>
                   <linearGradient id="colorAnalyzed" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#020c45" stopOpacity={0.35} />
-                    <stop offset="95%" stopColor="#020c45" stopOpacity={0.02} />
+                    <stop offset="5%" stopColor={chart.navy} stopOpacity={0.35} />
+                    <stop offset="95%" stopColor={chart.navy} stopOpacity={0.02} />
                   </linearGradient>
                   <linearGradient id="colorPending" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#81815D" stopOpacity={0.35} />
-                    <stop offset="95%" stopColor="#81815D" stopOpacity={0.02} />
+                    <stop offset="5%" stopColor={chart.olive} stopOpacity={0.35} />
+                    <stop offset="95%" stopColor={chart.olive} stopOpacity={0.02} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" vertical={false} />
@@ -341,7 +345,7 @@ export const OverviewPage: React.FC = () => {
                   type="monotone"
                   dataKey="analyzed"
                   name="Analyzed Calls"
-                  stroke="#020c45"
+                  stroke={chart.navy}
                   strokeWidth={2.2}
                   fillOpacity={1}
                   fill="url(#colorAnalyzed)"
@@ -350,7 +354,7 @@ export const OverviewPage: React.FC = () => {
                   type="monotone"
                   dataKey="pending"
                   name="Pending / Processing"
-                  stroke="#81815D"
+                  stroke={chart.olive}
                   strokeWidth={2}
                   fillOpacity={1}
                   fill="url(#colorPending)"
@@ -383,24 +387,24 @@ export const OverviewPage: React.FC = () => {
               >
                 <defs>
                   <linearGradient id="qdGrad0" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#020c45" />
-                    <stop offset="100%" stopColor="#1f317a" />
+                    <stop offset="0%" stopColor={chart.navy} />
+                    <stop offset="100%" stopColor={chart.navyMid} />
                   </linearGradient>
                   <linearGradient id="qdGrad1" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#16225c" />
-                    <stop offset="100%" stopColor="#3a4887" />
+                    <stop offset="0%" stopColor={chart.navyDeep} />
+                    <stop offset="100%" stopColor={chart.navySoft} />
                   </linearGradient>
                   <linearGradient id="qdGrad2" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#3a4887" />
-                    <stop offset="100%" stopColor="#81815D" />
+                    <stop offset="0%" stopColor={chart.navySoft} />
+                    <stop offset="100%" stopColor={chart.olive} />
                   </linearGradient>
                   <linearGradient id="qdGrad3" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#6b6b4c" />
-                    <stop offset="100%" stopColor="#999974" />
+                    <stop offset="0%" stopColor={chart.oliveDeep} />
+                    <stop offset="100%" stopColor={chart.oliveSoft} />
                   </linearGradient>
                   <linearGradient id="qdGrad4" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#340A0E" />
-                    <stop offset="100%" stopColor="#732930" />
+                    <stop offset="0%" stopColor={chart.burgundy} />
+                    <stop offset="100%" stopColor={chart.burgundySoft} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" horizontal={false} />
@@ -519,12 +523,12 @@ export const OverviewPage: React.FC = () => {
                     </td>
                     <td className="py-3 text-right">
                       {emp.trend === 'up' && (
-                        <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
+                        <span className="inline-flex items-center gap-1 text-[var(--success-fg)]">
                           <TrendingUp className="h-3.5 w-3.5" /> Up
                         </span>
                       )}
                       {emp.trend === 'down' && (
-                        <span className="inline-flex items-center gap-1 text-rose-600 dark:text-rose-400">
+                        <span className="inline-flex items-center gap-1 text-[var(--danger-fg)]">
                           <TrendingDown className="h-3.5 w-3.5" /> Down
                         </span>
                       )}

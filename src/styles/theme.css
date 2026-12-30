@@ -74,6 +74,25 @@
   --border-default: #cfd3dd;
   --shadow-card: 0 1px 3px rgba(2, 12, 69, 0.06), 0 1px 2px rgba(2, 12, 69, 0.04);
   --shadow-elevated: 0 12px 28px -6px rgba(2, 12, 69, 0.14), 0 4px 10px -2px rgba(2, 12, 69, 0.06);
+  /* Status colors, built only from the brand palette:
+     success = olive #81815D, warning = light burgundy, danger = burgundy #340A0E,
+     info = navy #020c45. *-fg is text/icon color, *-bg a tint, *-solid a dot/fill. */
+  --success-fg: #55553b;
+  --success-bg: rgba(129, 129, 93, 0.14);
+  --success-border: rgba(129, 129, 93, 0.4);
+  --success-solid: #81815D;
+  --warning-fg: #8c3a43;
+  --warning-bg: rgba(184, 112, 119, 0.13);
+  --warning-border: rgba(184, 112, 119, 0.45);
+  --warning-solid: #b87077;
+  --danger-fg: #340A0E;
+  --danger-bg: rgba(52, 10, 14, 0.1);
+  --danger-border: rgba(52, 10, 14, 0.35);
+  --danger-solid: #340A0E;
+  --info-fg: #020c45;
+  --info-bg: rgba(2, 12, 69, 0.08);
+  --info-border: rgba(2, 12, 69, 0.25);
+  --info-solid: #020c45;
 }
 
 :root[data-theme="dark"] {
@@ -150,4 +169,20 @@
   --border-default: #2c3870;
   --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.3);
   --shadow-elevated: 0 16px 34px -6px rgba(0, 0, 0, 0.65), 0 6px 14px -2px rgba(0, 0, 0, 0.4);
+  --success-fg: #cfcfb4;
+  --success-bg: rgba(129, 129, 93, 0.2);
+  --success-border: rgba(156, 156, 116, 0.45);
+  --success-solid: #9c9c74;
+  --warning-fg: #de9299;
+  --warning-bg: rgba(201, 107, 116, 0.14);
+  --warning-border: rgba(201, 107, 116, 0.4);
+  --warning-solid: #c96b74;
+  --danger-fg: #f7dce0;
+  --danger-bg: rgba(133, 40, 49, 0.45);
+  --danger-border: rgba(201, 107, 116, 0.6);
+  --danger-solid: #c96b74;
+  --info-fg: #bcc7f2;
+  --info-bg: rgba(84, 104, 192, 0.18);
+  --info-border: rgba(84, 104, 192, 0.45);
+  --info-solid: #7a8ee0;
 }

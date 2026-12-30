@@ -24,11 +24,11 @@ export function formatShortDate(isoDate: string): string {
 
 export function getScoreColorClass(score: number | null): string {
   if (score === null) return 'text-[var(--text-500)]';
-  if (score >= 90) return 'text-emerald-600 dark:text-emerald-400';
-  if (score >= 80) return 'text-[var(--primary-600)] dark:text-[var(--primary-700)]';
-  if (score >= 70) return 'text-amber-600 dark:text-amber-400';
-  if (score >= 50) return 'text-orange-600 dark:text-orange-400';
-  return 'text-rose-600 dark:text-rose-400';
+  if (score >= 90) return 'text-[var(--success-fg)]';
+  if (score >= 80) return 'text-[var(--info-fg)]';
+  if (score >= 70) return 'text-[var(--accent-600)]';
+  if (score >= 50) return 'text-[var(--warning-fg)]';
+  return 'text-[var(--danger-fg)]';
 }
 
 export function getScoreBadgeClasses(score: number | null): string {
@@ -36,16 +36,16 @@ export function getScoreBadgeClasses(score: number | null): string {
     return 'bg-[var(--surface-muted)] text-[var(--text-600)] border-[var(--border-subtle)]';
   }
   if (score >= 90) {
-    return 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25';
+    return 'bg-[var(--success-bg)] text-[var(--success-fg)] border-[var(--success-border)]';
   }
   if (score >= 80) {
-    return 'bg-[var(--primary-500)]/12 text-[var(--primary-700)] dark:text-[var(--primary-800)] border-[var(--primary-500)]/25';
+    return 'bg-[var(--info-bg)] text-[var(--info-fg)] border-[var(--info-border)]';
   }
   if (score >= 70) {
-    return 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/25';
+    return 'bg-[var(--surface-muted)] text-[var(--text-700)] border-[var(--border-default)]';
   }
   if (score >= 50) {
-    return 'bg-orange-500/10 text-orange-700 dark:text-orange-300 border-orange-500/25';
+    return 'bg-[var(--warning-bg)] text-[var(--warning-fg)] border-[var(--warning-border)]';
   }
-  return 'bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/25';
+  return 'bg-[var(--danger-bg)] text-[var(--danger-fg)] border-[var(--danger-border)]';
 }

@@ -77,14 +77,6 @@ export const LoginPage: React.FC = () => {
 
   return (
     <div className="flex min-h-screen bg-[var(--surface-page)]">
-      <aside className="hidden w-[42%] flex-col justify-between bg-[#340A0E] p-10 text-[#f2f2f2] lg:flex">
-        <Logo variant="light" className="h-20 w-auto self-start" />
-        <p className="max-w-md font-mono text-3xl font-bold leading-snug tracking-tight">
-          Below 50%, <span className="text-[#b9b98f]">a person listens.</span>
-        </p>
-        <p className="text-sm text-[#f2f2f2]/80">Call quality monitoring for banks</p>
-      </aside>
-
       <div className="flex flex-1 flex-col items-center justify-center p-6 sm:p-10">
         <div className="w-full max-w-md">
           <Link
@@ -100,8 +92,8 @@ export const LoginPage: React.FC = () => {
             style={{ boxShadow: 'var(--shadow-card)' }}
           >
             <div className="mb-6">
-              <div className="mb-5 lg:hidden">
-                <Logo className="h-16 w-auto lg:hidden" />
+              <div className="mb-5">
+                <Logo className="h-20 w-auto" />
               </div>
               <h1 className="text-2xl font-bold tracking-tight text-[var(--text-950)]">
                 Sign in

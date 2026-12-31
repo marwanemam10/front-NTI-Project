@@ -77,8 +77,15 @@ export const LoginPage: React.FC = () => {
 
   return (
     <div className="flex min-h-screen bg-[var(--surface-page)]">
-      {/* Login Form (soft neon glow behind the card in dark mode) */}
-      <div className="login-glow flex flex-1 flex-col items-center justify-center p-6 sm:p-10">
+      <aside className="hidden w-[42%] flex-col justify-between bg-[#340A0E] p-10 text-[#f2f2f2] lg:flex">
+        <Logo variant="light" className="h-20 w-auto self-start" />
+        <p className="max-w-md font-mono text-3xl font-bold leading-snug tracking-tight">
+          Below 50%, <span className="text-[#b9b98f]">a person listens.</span>
+        </p>
+        <p className="text-sm text-[#f2f2f2]/80">Call quality monitoring for banks</p>
+      </aside>
+
+      <div className="flex flex-1 flex-col items-center justify-center p-6 sm:p-10">
         <div className="w-full max-w-md">
           <Link
             to="/"
@@ -93,14 +100,11 @@ export const LoginPage: React.FC = () => {
             style={{ boxShadow: 'var(--shadow-card)' }}
           >
             <div className="mb-6">
-              <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-                <Logo className="h-20 w-auto" />
-                <span className="inline-block rounded-md bg-[var(--primary-50)] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--primary-700)] border border-[var(--accent-300)]/40">
-                  Administrator Portal
-                </span>
+              <div className="mb-5 lg:hidden">
+                <Logo className="h-16 w-auto lg:hidden" />
               </div>
               <h1 className="text-2xl font-bold tracking-tight text-[var(--text-950)]">
-                Sign in to Dashboard
+                Sign in
               </h1>
               <p className="mt-1 text-sm text-[var(--text-600)]">
                 Enter your administrator credentials to access the monitoring console.
@@ -212,7 +216,7 @@ export const LoginPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--primary-500)] py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[var(--primary-600)] disabled:opacity-60"
+                className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--primary-500)] py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[var(--primary-hover)] disabled:opacity-60"
               >
                 {isSubmitting ? 'Signing in...' : 'Sign In'}
               </button>

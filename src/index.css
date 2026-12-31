@@ -1,10 +1,14 @@
 @import "tailwindcss";
 @import "./styles/theme.css";
-@import "./styles/landing-classic.css";
+
+@theme inline {
+  --font-sans: 'IBM Plex Sans', 'IBM Plex Sans Arabic', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Sans Arabic', ui-monospace, monospace;
+}
 
 @layer base {
   html {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--font-sans);
     background-color: var(--surface-page);
     color: var(--text-900);
     -webkit-font-smoothing: antialiased;
@@ -54,7 +58,7 @@
 
   /* Visible keyboard focus ring on every control (mouse clicks don't show it). */
   :focus-visible {
-    outline: 2px solid var(--primary-500);
+    outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
   }
 }
@@ -195,14 +199,14 @@ html {
     transform 120ms ease-out,
     box-shadow 300ms ease-out;
   box-shadow:
-    0 30px 60px -15px rgba(2, 12, 69, 0.35),
-    0 12px 24px -12px rgba(2, 12, 69, 0.25);
+    0 30px 60px -15px rgba(52, 10, 14, 0.35),
+    0 12px 24px -12px rgba(52, 10, 14, 0.25);
 }
 
 [data-theme='dark'] .tilt.is-tilting {
   box-shadow:
     0 30px 60px -15px rgba(0, 0, 0, 0.75),
-    0 0 0 1px rgba(123, 140, 255, 0.45);
+    0 0 0 1px rgba(224, 160, 167, 0.45);
 }
 
 .tilt-glare {
@@ -213,7 +217,7 @@ html {
   pointer-events: none;
   opacity: 0;
   transition: opacity 300ms ease-out;
-  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(122, 142, 224, 0.2), transparent 60%);
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(129, 129, 93, 0.16), transparent 60%);
 }
 
 [data-theme='dark'] .tilt-glare {
@@ -344,13 +348,13 @@ button:not(:disabled):active {
     box-shadow 300ms ease-out;
   /* !important: the cards set their resting shadow inline */
   box-shadow:
-    0 24px 48px -14px rgba(2, 12, 69, 0.35),
-    0 10px 20px -10px rgba(2, 12, 69, 0.25) !important;
+    0 24px 48px -14px rgba(52, 10, 14, 0.35),
+    0 10px 20px -10px rgba(52, 10, 14, 0.25) !important;
 }
 [data-theme='dark'] [data-tilt].is-tilting {
   box-shadow:
     0 24px 48px -14px rgba(0, 0, 0, 0.75),
-    0 0 0 1px rgba(123, 140, 255, 0.45) !important;
+    0 0 0 1px rgba(224, 160, 167, 0.45) !important;
 }
 [data-tilt]::after {
   content: '';
@@ -361,7 +365,7 @@ button:not(:disabled):active {
   pointer-events: none;
   opacity: 0;
   transition: opacity 300ms ease-out;
-  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(122, 142, 224, 0.2), transparent 60%);
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(129, 129, 93, 0.16), transparent 60%);
 }
 [data-theme='dark'] [data-tilt]::after {
   background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.12), transparent 60%);
@@ -370,85 +374,73 @@ button:not(:disabled):active {
   opacity: 1;
 }
 
-/* ---------- Dark Neon details ----------
-   Subtle on purpose: thin neon lines, a soft glow on hover, never on text. */
+/* ---------- Audit sheet ----------
+   Headings, figures and column heads are set in mono; everything sits on flat
+   paper with hairline rules. No gradients or glows at rest. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-mono);
+  letter-spacing: -0.03em;
+}
+/* JetBrains Mono has no Arabic, and its wide space leaves gaps between Arabic words. */
+[dir='rtl'] :is(h1, h2, h3) {
+  font-family: 'IBM Plex Sans Arabic', var(--font-sans);
+  letter-spacing: 0;
+}
+.text-2xl.font-bold,
+.text-3xl.font-bold {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+table {
+  font-variant-numeric: tabular-nums;
+}
+.overflow-x-auto > table thead tr {
+  border-bottom: 1.5px solid var(--text-950);
+}
 
-/* Neon hairline under the header and along the sidebar edge. */
-.app-header,
+/* Sidebar: solid brand burgundy in both themes, active page is a paper tab. */
 .app-sidebar {
   position: relative;
+  --surface-chrome: #340a0e;
+  --surface-muted: #4a151b;
+  --surface-hover: #4a151b;
+  --border-subtle: #56222a;
+  --text-500: #cdb3b6;
+  --text-700: #eadcde;
+  --text-900: #ffffff;
+  --text-950: #ffffff;
+  --primary-600: #ffffff;
+  --danger-bg: #f2f2f2;
+  --danger-fg: #340a0e;
 }
-.app-header::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 -1px 0;
-  height: 1px;
-  background: var(--neon-line);
-  pointer-events: none;
-}
-[data-theme='dark'] .app-sidebar::after {
-  content: '';
-  position: absolute;
-  inset: 0 -1px 0 auto;
-  width: 1px;
-  background: linear-gradient(180deg, transparent, rgba(123, 140, 255, 0.35) 30%, rgba(224, 117, 131, 0.2) 75%, transparent);
-  pointer-events: none;
-}
-
-/* Active nav item: brand navy fill with a glowing edge. */
-.nav-active::before {
-  content: '';
-  position: absolute;
-  inset: 8px auto 8px 0;
-  width: 3px;
-  border-radius: 0 3px 3px 0;
-  background: var(--nav-active-edge);
-  box-shadow: 0 0 10px var(--nav-active-edge);
-}
-[data-theme='dark'] .nav-active {
-  box-shadow:
-    inset 0 0 0 1px rgba(123, 140, 255, 0.28),
-    0 0 18px -8px rgba(123, 140, 255, 0.55);
+.on-burgundy :focus-visible,
+.app-sidebar :focus-visible,
+.listening-room :focus-visible {
+  outline-color: #f2f2f2;
 }
 
-/* Cards in the content area: border lights up softly on hover (dark). */
-[data-theme='dark'] main .rounded-2xl.border {
-  transition:
-    border-color 250ms ease-out,
-    box-shadow 250ms ease-out;
+/* Cards: border responds on hover. */
+main .rounded-2xl.border {
+  transition: border-color 250ms ease-out, box-shadow 250ms ease-out;
 }
 [data-theme='dark'] main .rounded-2xl.border:hover {
-  border-color: rgba(123, 140, 255, 0.28);
+  border-color: var(--border-default);
 }
 
-/* Primary buttons: soft glow on hover. */
-[class*='bg-[var(--primary-500)]'] {
-  transition:
-    background-color 200ms ease-out,
-    box-shadow 200ms ease-out;
+/* Listening room: call detail. Always dark burgundy, whatever the theme. */
+.listening-room {
+  --room-line: #56222a;
+  --room-muted: #cdb3b6;
+  --lane-agent: #f2f2f2;
+  --lane-customer: #b9b98f;
+  background: #340a0e;
+  color: #f2f2f2;
 }
-[class*='bg-[var(--primary-500)]']:hover {
-  box-shadow: var(--glow-soft);
-}
-
-/* Inputs: neon focus ring in dark. */
-[data-theme='dark'] input:focus,
-[data-theme='dark'] select:focus,
-[data-theme='dark'] textarea:focus {
-  box-shadow: 0 0 0 3px rgba(123, 140, 255, 0.18);
-}
-
-/* Charts: thin neon glow on lines in dark. */
-[data-theme='dark'] .recharts-area-curve,
-[data-theme='dark'] .recharts-line-curve {
-  filter: drop-shadow(0 0 4px rgba(123, 140, 255, 0.45));
-}
-
-/* Login: soft navy glow behind the sign-in card (dark). */
-[data-theme='dark'] .login-glow {
-  background:
-    radial-gradient(ellipse 50% 40% at 50% 45%, rgba(74, 94, 224, 0.16) 0%, transparent 70%),
-    radial-gradient(ellipse 35% 30% at 70% 80%, rgba(52, 10, 14, 0.45) 0%, transparent 70%);
+.wave-seek:focus-within {
+  outline: 2px solid #f2f2f2;
+  outline-offset: 4px;
 }
 
 /* Reduced motion: show the final state immediately. */

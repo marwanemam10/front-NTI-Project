@@ -85,7 +85,7 @@ export const DashboardLayout: React.FC = () => {
 
             <div className="mt-4 space-y-4">
               <div>
-                <label className="text-xs font-semibold uppercase tracking-wider text-[var(--text-500)]">
+                <label className="text-xs font-semibold text-[var(--text-500)]">
                   Interface Theme
                 </label>
                 <div className="mt-2 grid grid-cols-2 gap-3">
@@ -127,7 +127,7 @@ export const DashboardLayout: React.FC = () => {
             <div className="mt-5 flex justify-end">
               <button
                 onClick={() => setSettingsOpen(false)}
-                className="rounded-xl bg-[var(--primary-500)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--primary-600)]"
+                className="rounded-xl bg-[var(--primary-500)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--primary-hover)]"
               >
                 Done
               </button>

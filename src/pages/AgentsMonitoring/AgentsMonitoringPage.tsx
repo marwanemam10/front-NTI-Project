@@ -1,15 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   Activity,
-  AlertCircle,
   ArrowDown,
   ArrowRight,
-  CheckCircle2,
-  Clock,
   Cpu,
   Database,
   FileText,
-  Layers,
   Pause,
   Play,
   RotateCcw,
@@ -31,9 +27,9 @@ function getStageStatusStyles(status: WorkflowStageStatus) {
       };
     case 'Currently Running':
       return {
-        border: 'border-[var(--primary-500)] bg-[var(--primary-50)] ring-2 ring-[var(--primary-500)]/20',
-        badge: 'bg-[var(--primary-500)] text-white',
-        dot: 'bg-[var(--primary-500)] animate-pulse',
+        border: 'border-[var(--info-solid)] bg-[var(--info-bg)] ring-2 ring-[var(--info-solid)]/20',
+        badge: 'bg-[#020c45] text-white',
+        dot: 'bg-[var(--info-border)] animate-pulse',
       };
     case 'Failed':
       return {
@@ -225,7 +221,7 @@ export const AgentsMonitoringPage: React.FC = () => {
         }`}
       >
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-500)]">
+          <span className="text-[10px] font-bold text-[var(--text-500)]">
             Step {stage.stepNumber}
           </span>
           <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${styles.badge}`}>
@@ -273,14 +269,12 @@ export const AgentsMonitoringPage: React.FC = () => {
       </div>
 
       {/* A. Main Processing Overview */}
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <section className="grid grid-cols-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-2 lg:grid-cols-5">
         <div
-          className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4"
-          style={{ boxShadow: 'var(--shadow-card)' }}
+          className="rounded-xl bg-[var(--surface-card)] p-4"
         >
           <div className="flex items-center justify-between text-xs font-medium text-[var(--text-600)]">
             <span>Total Calls in Queue</span>
-            <Layers className="h-4 w-4 text-[var(--primary-500)]" />
           </div>
           <p className="mt-2 text-2xl font-bold text-[var(--text-950)]">{stats.inQueueTotal}</p>
           <p className="mt-1 text-[11px] text-[var(--text-500)]">
@@ -289,14 +283,12 @@ export const AgentsMonitoringPage: React.FC = () => {
         </div>
 
         <div
-          className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4"
-          style={{ boxShadow: 'var(--shadow-card)' }}
+          className="rounded-xl bg-[var(--surface-card)] p-4"
         >
           <div className="flex items-center justify-between text-xs font-medium text-[var(--text-600)]">
             <span>Currently Processing</span>
-            <Cpu className="h-4 w-4 text-[var(--accent-500)]" />
           </div>
-          <p className="mt-2 text-2xl font-bold text-[var(--primary-600)]">
+          <p className="mt-2 text-2xl font-bold text-[var(--info-fg)]">
             {stats.processingCount}
           </p>
           <p className="mt-1 text-[11px] text-[var(--text-500)]">
@@ -305,24 +297,20 @@ export const AgentsMonitoringPage: React.FC = () => {
         </div>
 
         <div
-          className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4"
-          style={{ boxShadow: 'var(--shadow-card)' }}
+          className="rounded-xl bg-[var(--surface-card)] p-4"
         >
           <div className="flex items-center justify-between text-xs font-medium text-[var(--text-600)]">
             <span>Completed Calls</span>
-            <CheckCircle2 className="h-4 w-4 text-[var(--success-fg)]" />
           </div>
           <p className="mt-2 text-2xl font-bold text-[var(--text-950)]">{stats.completedCount}</p>
           <p className="mt-1 text-[11px] text-[var(--text-500)]">Evaluated & scored</p>
         </div>
 
         <div
-          className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4"
-          style={{ boxShadow: 'var(--shadow-card)' }}
+          className="rounded-xl bg-[var(--surface-card)] p-4"
         >
           <div className="flex items-center justify-between text-xs font-medium text-[var(--text-600)]">
             <span>Failed Calls</span>
-            <AlertCircle className="h-4 w-4 text-[var(--danger-fg)]" />
           </div>
           <p className="mt-2 text-2xl font-bold text-[var(--danger-fg)]">
             {stats.failedCount}
@@ -331,12 +319,10 @@ export const AgentsMonitoringPage: React.FC = () => {
         </div>
 
         <div
-          className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4"
-          style={{ boxShadow: 'var(--shadow-card)' }}
+          className="rounded-xl bg-[var(--surface-card)] p-4"
         >
           <div className="flex items-center justify-between text-xs font-medium text-[var(--text-600)]">
             <span>Avg Processing Time</span>
-            <Clock className="h-4 w-4 text-[var(--primary-500)]" />
           </div>
           <p className="mt-2 text-2xl font-bold text-[var(--text-950)]">{stats.avgProcSec}s</p>
           <p className="mt-1 text-[11px] text-[var(--text-500)]">End-to-end per call</p>
@@ -359,7 +345,7 @@ export const AgentsMonitoringPage: React.FC = () => {
                   <h2 className="text-base font-semibold text-[var(--text-950)]">
                     Live Call Tracking — {stats.activeCall.id}
                   </h2>
-                  <span className="rounded-full bg-[var(--primary-500)] px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                  <span className="rounded-full bg-[#020c45] px-2.5 py-0.5 text-[11px] font-semibold text-white">
                     Processing
                   </span>
                 </div>
@@ -421,7 +407,7 @@ export const AgentsMonitoringPage: React.FC = () => {
               <span className="h-2 w-2 rounded-full bg-[var(--success-solid)]" /> Completed
             </span>
             <span className="inline-flex items-center gap-1.5 text-[var(--text-600)]">
-              <span className="h-2 w-2 rounded-full bg-[var(--primary-500)]" /> Currently Running
+              <span className="h-2 w-2 rounded-full bg-[var(--info-solid)]" /> Currently Running
             </span>
             <span className="inline-flex items-center gap-1.5 text-[var(--text-600)]">
               <span className="h-2 w-2 rounded-full bg-[var(--text-400)]" /> Waiting
@@ -436,7 +422,7 @@ export const AgentsMonitoringPage: React.FC = () => {
         <div className="space-y-4">
           {/* Row 1: Ingestion & Sampling (Steps 1 -> 2 -> 3) */}
           <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-page)]/60 p-3.5">
-            <div className="mb-2.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-500)]">
+            <div className="mb-2.5 flex items-center gap-1.5 text-[11px] font-semibold text-[var(--text-500)]">
               <Database className="h-3.5 w-3.5 text-[var(--primary-500)]" />
               1. Data Ingestion & Daily Sampling
             </div>
@@ -459,7 +445,7 @@ export const AgentsMonitoringPage: React.FC = () => {
 
           {/* Row 2: SOP Retrieval & Context Assembly (Steps 4, 5 -> 6) */}
           <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-page)]/60 p-3.5">
-            <div className="mb-2.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-500)]">
+            <div className="mb-2.5 flex items-center gap-1.5 text-[11px] font-semibold text-[var(--text-500)]">
               <FileText className="h-3.5 w-3.5 text-[var(--primary-500)]" />
               2. Knowledge Retrieval & Analysis Context
             </div>
@@ -483,7 +469,7 @@ export const AgentsMonitoringPage: React.FC = () => {
           {/* Row 3: 3 Parallel AI Agents (Steps 7, 8, 9) -> Deterministic Score Engine (10) -> Store (11) */}
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
             <div className="rounded-xl border border-[var(--primary-300)]/40 bg-[var(--primary-50)]/40 p-3.5 lg:col-span-7">
-              <div className="mb-2.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--primary-700)]">
+              <div className="mb-2.5 flex items-center gap-1.5 text-[11px] font-semibold text-[var(--primary-700)]">
                 <Cpu className="h-3.5 w-3.5" />
                 3. Parallel AI Evaluation Agents
               </div>
@@ -495,7 +481,7 @@ export const AgentsMonitoringPage: React.FC = () => {
             </div>
 
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-page)]/60 p-3.5 lg:col-span-5">
-              <div className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-500)]">
+              <div className="mb-2.5 text-[11px] font-semibold text-[var(--text-500)]">
                 4. Deterministic Scoring & Persistence
               </div>
               <div className="grid grid-cols-1 items-center gap-2 sm:grid-cols-2">
@@ -511,7 +497,7 @@ export const AgentsMonitoringPage: React.FC = () => {
 
           {/* Row 4: Reporting & Final Outputs (Steps 12 -> 13 -> 14) */}
           <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-page)]/60 p-3.5">
-            <div className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-500)]">
+            <div className="mb-2.5 text-[11px] font-semibold text-[var(--text-500)]">
               5. Scheduled Aggregation & Reporting Outputs
             </div>
             <div className="grid grid-cols-1 items-center gap-2 md:grid-cols-5">

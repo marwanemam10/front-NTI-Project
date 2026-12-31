@@ -4,11 +4,24 @@
  * HTMLAudioElement play/pause, seeking, volume, and playbackRate work reliably
  * without requiring external MP3/WAV files.
  */
-const cachedUrls = new Map<string, string>();
+export interface WaveBar {
+  /** Loudness (RMS) of this slice, 0-1 relative to the loudest slice. */
+  level: number;
+  speaker: 'agent' | 'customer';
+}
 
-export function getDemoCallAudioUrl(callId: string, durationSeconds: number): string {
+export interface DemoCallAudio {
+  url: string;
+  bars: WaveBar[];
+}
+
+const WAVE_BARS = 300;
+const PHRASE_SECONDS = 2.4;
+const cachedAudio = new Map<string, DemoCallAudio>();
+
+export function getDemoCallAudio(callId: string, durationSeconds: number): DemoCallAudio {
   const key = `${callId}-${durationSeconds}`;
-  const existing = cachedUrls.get(key);
+  const existing = cachedAudio.get(key);
   if (existing) return existing;
 
   const sampleRate = 8000;
@@ -56,8 +69,8 @@ export function getDemoCallAudioUrl(callId: string, durationSeconds: number): st
     }
 
     // Simulated alternating speaker cadence (gentle low-volume warm harmonic)
-    const phraseIndex = Math.floor(t / 2.4);
-    const phraseOffset = t % 2.4;
+    const phraseIndex = Math.floor(t / PHRASE_SECONDS);
+    const phraseOffset = t % PHRASE_SECONDS;
     const isSpeaking = phraseOffset < 1.75;
     const isAgent = (phraseIndex + seed) % 2 === 0;
     const baseFreq = isAgent ? 185 + ((seed % 5) * 6) : 235 + ((seed % 4) * 8);
@@ -78,6 +91,27 @@ export function getDemoCallAudioUrl(callId: string, durationSeconds: number): st
 
   const blob = new Blob([buffer], { type: 'audio/wav' });
   const url = URL.createObjectURL(blob);
-  cachedUrls.set(key, url);
-  return url;
+
+  // Read the bars back from the generated samples so the drawing matches the sound.
+  const perBar = Math.floor(numSamples / WAVE_BARS);
+  const levels = Array.from({ length: WAVE_BARS }, (_, bar) => {
+    let energy = 0;
+    for (let i = bar * perBar; i < (bar + 1) * perBar; i++) {
+      energy += view.getInt16(44 + i * 2, true) ** 2;
+    }
+    return Math.sqrt(energy / perBar);
+  });
+  const chimeBars = Math.ceil((0.6 * sampleRate) / perBar);
+  const loudest = Math.max(1, ...levels.slice(chimeBars));
+  const bars = levels.map((level, bar): WaveBar => {
+    const phrase = Math.floor(((bar + 0.5) * perBar) / sampleRate / PHRASE_SECONDS);
+    return {
+      level: Math.min(1, level / loudest),
+      speaker: (phrase + seed) % 2 === 0 ? 'agent' : 'customer',
+    };
+  });
+
+  const audio = { url, bars };
+  cachedAudio.set(key, audio);
+  return audio;
 }

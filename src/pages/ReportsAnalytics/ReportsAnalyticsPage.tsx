@@ -236,7 +236,7 @@ export const ReportsAnalyticsPage: React.FC = () => {
           >
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
               <div>
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--primary-600)]">
+                <span className="text-[11px] font-semibold text-[var(--primary-600)]">
                   Monthly Organization Quality Report
                 </span>
                 <h2 className="mt-1 text-xl font-bold text-[var(--text-950)]">
@@ -511,7 +511,7 @@ export const ReportsAnalyticsPage: React.FC = () => {
           >
             <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
               <div>
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--primary-600)]">
+                <span className="text-[11px] font-semibold text-[var(--primary-600)]">
                   Weekly Employee Performance Report
                 </span>
                 <h2 className="mt-1 text-xl font-bold text-[var(--text-950)]">

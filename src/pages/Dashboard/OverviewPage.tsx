@@ -1,12 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  PhoneCall,
-  CheckCircle2,
-  Clock,
-  Cpu,
-  Award,
-  AlertTriangle,
   TrendingUp,
   TrendingDown,
   Minus,
@@ -186,92 +180,61 @@ export const OverviewPage: React.FC = () => {
 
   const kpiCards = [
     {
-      title: 'Total Calls',
+      title: 'Total calls',
       value: kpis.total,
-      sub: `Last ${period} days sampled`,
-      trend: '+8.2% vs prior',
-      icon: PhoneCall,
-      accent: 'bg-[var(--primary-100)] text-[var(--primary-600)]',
+      sub: `Last ${period} days`,
       onClick: () => navigate('/calls-management'),
     },
     {
-      title: 'Analyzed Calls',
+      title: 'Analyzed',
       value: kpis.analyzed,
-      sub: `${kpis.total > 0 ? Math.round((kpis.analyzed / kpis.total) * 100) : 0}% completion rate`,
-      trend: 'Deterministic scored',
-      icon: CheckCircle2,
-      accent: 'bg-[var(--success-bg)] text-[var(--success-fg)]',
+      sub: `${kpis.total > 0 ? Math.round((kpis.analyzed / kpis.total) * 100) : 0}% of the sample`,
     },
     {
-      title: 'Pending Calls',
+      title: 'Pending',
       value: kpis.pending,
-      sub: 'Waiting in AI queue',
-      trend: 'Avg wait ~4m',
-      icon: Clock,
-      accent: 'bg-[var(--warning-bg)] text-[var(--warning-fg)]',
+      sub: 'Waiting in the queue',
       onClick: () => navigate('/agents-monitoring'),
     },
     {
-      title: 'Currently Processing',
+      title: 'Processing',
       value: kpis.processing,
-      sub: 'Active agent pipeline',
-      trend: 'Live stage tracking',
-      icon: Cpu,
-      accent: 'bg-[var(--info-bg)] text-[var(--info-fg)]',
+      sub: 'In the pipeline now',
       onClick: () => navigate('/agents-monitoring'),
-    },
-    {
-      title: 'Average Quality Score',
-      value: `${kpis.avgScore}%`,
-      sub: 'Across evaluated calls',
-      trend: '+2.4% vs last period',
-      icon: Award,
-      accent: 'bg-[var(--primary-100)] text-[var(--primary-600)]',
-    },
-    {
-      title: 'Low Score Calls',
-      value: kpis.lowScoreCount,
-      sub: 'Strictly below 50%',
-      trend: 'Requires QC review',
-      icon: AlertTriangle,
-      accent: 'bg-[var(--danger-bg)] text-[var(--danger-fg)]',
-      onClick: () => navigate('/low-score-calls'),
     },
   ];
 
   return (
     <div className="space-y-6">
-      {/* A. KPI Cards */}
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+      {/* A. Summary sheet: the score leads, the counts support it, low scores are the call to action */}
+      <section className="grid grid-cols-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-2 lg:grid-cols-[1.5fr_repeat(4,1fr)_1.3fr]">
+        <div className="rounded-xl bg-[var(--surface-card)] p-4 max-lg:col-span-2">
+          <p className="text-sm font-medium text-[var(--text-700)]">Average quality score</p>
+          <p className="mt-2 text-3xl font-bold leading-none text-[var(--text-950)] sm:text-5xl">{kpis.avgScore}%</p>
+          <p className="mt-3 text-xs text-[var(--text-500)]">Across {kpis.analyzed} evaluated calls</p>
+        </div>
         {kpiCards.map((card) => {
-          const Icon = card.icon;
+          const Cell = card.onClick ? 'button' : 'div';
           return (
-            <div
+            <Cell
               key={card.title}
               onClick={card.onClick}
-              className={`rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4 transition-all ${
-                card.onClick ? 'cursor-pointer hover:border-[var(--primary-300)]' : ''
-              }`}
-              style={{ boxShadow: 'var(--shadow-card)' }}
+              className="relative flex flex-col justify-start rounded-xl bg-[var(--surface-card)] p-4 text-left before:absolute before:inset-y-3 before:left-0 before:w-px before:bg-[var(--border-subtle)] max-lg:before:hidden"
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-medium text-[var(--text-600)]">{card.title}</span>
-                <div className={`flex h-8 w-8 items-center justify-center rounded-xl ${card.accent}`}>
-                  <Icon className="h-4 w-4" />
-                </div>
-              </div>
-              <div className="mt-2.5 text-2xl font-bold tracking-tight text-[var(--text-950)]">
-                {card.value}
-              </div>
-              <div className="mt-1.5 flex items-center justify-between gap-1 text-[11px]">
-                <span className="text-[var(--text-500)] truncate">{card.sub}</span>
-              </div>
-              <div className="mt-1 text-[11px] font-medium text-[var(--primary-600)]">
-                {card.trend}
-              </div>
-            </div>
+              <span className="block text-sm text-[var(--text-600)]">{card.title}</span>
+              <span className="mt-2 block text-2xl font-bold text-[var(--text-950)]">{card.value}</span>
+              <span className="mt-1.5 block text-xs text-[var(--text-500)]">{card.sub}</span>
+            </Cell>
           );
         })}
+        <button
+          onClick={() => navigate('/low-score-calls')}
+          className="flex flex-col justify-start rounded-xl bg-[var(--primary-500)] p-4 text-left text-[#f2f2f2] max-lg:col-span-2"
+        >
+          <span className="block text-sm">Below 50%</span>
+          <span className="mt-2 block text-2xl font-bold">{kpis.lowScoreCount}</span>
+          <span className="mt-1.5 block text-xs underline underline-offset-4">Open the review queue</span>
+        </button>
       </section>
 
       {/* B. Call Analysis Overview + D. Quality Distribution */}
@@ -311,12 +274,12 @@ export const OverviewPage: React.FC = () => {
               <AreaChart data={timeSeriesData} margin={{ top: 10, right: 12, left: -16, bottom: 0 }}>
                 <defs>
                   <linearGradient id="colorAnalyzed" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor={chart.primary} stopOpacity={0.35} />
-                    <stop offset="95%" stopColor={chart.primary} stopOpacity={0.02} />
+                    <stop offset="5%" stopColor={chart.primary} stopOpacity={0.12} />
+                    <stop offset="95%" stopColor={chart.primary} stopOpacity={0.12} />
                   </linearGradient>
                   <linearGradient id="colorPending" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor={chart.secondary} stopOpacity={0.35} />
-                    <stop offset="95%" stopColor={chart.secondary} stopOpacity={0.02} />
+                    <stop offset="5%" stopColor={chart.secondary} stopOpacity={0.12} />
+                    <stop offset="95%" stopColor={chart.secondary} stopOpacity={0.12} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" vertical={false} />
@@ -559,7 +522,7 @@ export const OverviewPage: React.FC = () => {
               onClick={() => navigate('/agents-monitoring')}
               className="text-xs font-semibold text-[var(--primary-600)] hover:underline"
             >
-              Live Monitor →
+              Live monitor
             </button>
           </div>
 

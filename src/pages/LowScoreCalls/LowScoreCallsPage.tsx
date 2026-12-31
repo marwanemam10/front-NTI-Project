@@ -1,12 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  AlertTriangle,
-  CheckCircle2,
-  ClipboardCheck,
   Filter,
-  MessageSquare,
   Search,
-  Ticket as TicketIcon,
   X,
   Eye,
 } from 'lucide-react';
@@ -16,7 +11,7 @@ import { getTicketByCallId } from '../../data/mockCalls';
 import type { Call, CallCategory, LowScoreReviewStatus } from '../../types';
 import { ReviewStatusBadge } from '../../components/common/StatusBadge';
 import { EmptyState } from '../../components/common/EmptyState';
-import { AudioPlayer } from '../../components/audio/AudioPlayer';
+import { ListeningRoom } from '../../components/audio/ListeningRoom';
 import { formatCallDate, formatDuration, getScoreBadgeClasses } from '../../utils/formatters';
 import { useEscapeKey } from '../../hooks/useEscapeKey';
 
@@ -176,26 +171,22 @@ export const LowScoreCallsPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* A. Overview KPIs */}
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="grid grid-cols-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-2 lg:grid-cols-4">
         <div
-          className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4"
-          style={{ boxShadow: 'var(--shadow-card)' }}
+          className="rounded-xl bg-[var(--surface-card)] p-4"
         >
           <div className="flex items-center justify-between text-xs font-medium text-[var(--text-600)]">
             <span>Total Low-Score Calls</span>
-            <AlertTriangle className="h-4 w-4 text-[var(--danger-fg)]" />
           </div>
           <p className="mt-2 text-2xl font-bold text-[var(--text-950)]">{overviewStats.total}</p>
           <p className="mt-1 text-[11px] text-[var(--text-500)]">Strictly below 50% threshold</p>
         </div>
 
         <div
-          className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4"
-          style={{ boxShadow: 'var(--shadow-card)' }}
+          className="rounded-xl bg-[var(--surface-card)] p-4"
         >
           <div className="flex items-center justify-between text-xs font-medium text-[var(--text-600)]">
             <span>New Requiring Review</span>
-            <ClipboardCheck className="h-4 w-4 text-[var(--warning-fg)]" />
           </div>
           <p className="mt-2 text-2xl font-bold text-[var(--danger-fg)]">
             {overviewStats.pendingReview}
@@ -204,12 +195,10 @@ export const LowScoreCallsPage: React.FC = () => {
         </div>
 
         <div
-          className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4"
-          style={{ boxShadow: 'var(--shadow-card)' }}
+          className="rounded-xl bg-[var(--surface-card)] p-4"
         >
           <div className="flex items-center justify-between text-xs font-medium text-[var(--text-600)]">
             <span>Reviewed Calls</span>
-            <CheckCircle2 className="h-4 w-4 text-[var(--success-fg)]" />
           </div>
           <p className="mt-2 text-2xl font-bold text-[var(--success-fg)]">
             {overviewStats.reviewed}
@@ -218,12 +207,10 @@ export const LowScoreCallsPage: React.FC = () => {
         </div>
 
         <div
-          className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4"
-          style={{ boxShadow: 'var(--shadow-card)' }}
+          className="rounded-xl bg-[var(--surface-card)] p-4"
         >
           <div className="flex items-center justify-between text-xs font-medium text-[var(--text-600)]">
             <span>Avg Low-Score Rating</span>
-            <TicketIcon className="h-4 w-4 text-[var(--primary-500)]" />
           </div>
           <p className="mt-2 text-2xl font-bold text-[var(--text-950)]">
             {overviewStats.avgScore}%
@@ -440,118 +427,68 @@ export const LowScoreCallsPage: React.FC = () => {
       {/* C & E. Call and Ticket Information Modal + Review Status Control */}
       {selectedCall && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
           onClick={() => setSelectedCallId(null)}
           role="dialog"
           aria-modal="true"
           aria-labelledby="qc-modal-title"
         >
           <div
-            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[var(--border-default)] bg-[var(--surface-card)] p-6 shadow-xl"
+            className="max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-2xl bg-[var(--surface-card)]"
             style={{ boxShadow: 'var(--shadow-elevated)' }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-              <div>
-                <div className="flex items-center gap-2.5">
-                  <h2 id="qc-modal-title" className="text-lg font-bold text-[var(--text-950)]">
-                    QC Record — {selectedCall.id}
-                  </h2>
-                  <span
-                    className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${getScoreBadgeClasses(
-                      selectedCall.score
-                    )}`}
-                  >
-                    Score: {selectedCall.score}%
-                  </span>
-                </div>
-                <p className="mt-1 text-xs text-[var(--text-600)]">
-                  Employee: <strong>{selectedCall.employeeName}</strong> ({selectedCall.employeeId})
-                  • {formatCallDate(selectedCall.date)}
-                </p>
-              </div>
-              <button
-                onClick={() => setSelectedCallId(null)}
-                className="rounded-lg p-1.5 text-[var(--text-500)] hover:bg-[var(--surface-muted)]"
-                aria-label="Close QC modal"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
+            <ListeningRoom
+              call={selectedCall}
+              titleId="qc-modal-title"
+              onClose={closeReview}
+              closeLabel="Close QC modal"
+            />
 
-            <div className="mt-5 space-y-5">
-              {/* Call Recording Playback */}
+            <div className="grid gap-x-10 gap-y-8 p-5 sm:p-7 md:grid-cols-2">
+              {/* Ticket, as logged by the agent */}
               <div>
-                <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-500)]">
-                  Call Recording Playback
+                <h3 className="text-sm font-semibold text-[var(--text-950)]">
+                  Ticket {selectedCall.ticketId}
                 </h3>
-                <AudioPlayer call={selectedCall} compact />
-              </div>
-
-              {/* Ticket Information */}
-              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-page)] p-4">
-                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <TicketIcon className="h-4 w-4 text-[var(--primary-500)]" />
-                    <h3 className="text-sm font-semibold text-[var(--text-950)]">
-                      Associated Ticket: {selectedCall.ticketId}
-                    </h3>
-                  </div>
-                  {selectedTicket && (
-                    <span className="rounded-md bg-[var(--primary-100)] px-2 py-0.5 text-[11px] font-semibold text-[var(--primary-700)]">
-                      Priority: {selectedTicket.priority}
-                    </span>
-                  )}
-                </div>
-
-                <div className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-3">
-                  <div>
-                    <span className="block text-[var(--text-500)]">Ticket Category</span>
-                    <span className="mt-0.5 block font-semibold text-[var(--text-900)]">
-                      {selectedTicket?.category ?? selectedCall.category}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="block text-[var(--text-500)]">Customer Segment</span>
-                    <span className="mt-0.5 block font-semibold text-[var(--text-900)]">
-                      {selectedTicket?.customerSegment ?? 'Retail'}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="block text-[var(--text-500)]">Ticket Resolution</span>
-                    <span className="mt-0.5 block font-semibold text-[var(--text-900)]">
-                      {selectedTicket?.resolutionStatus ?? 'Open'}
-                    </span>
-                  </div>
-                </div>
-
                 {selectedTicket && (
-                  <div className="mt-3 space-y-2 border-t border-[var(--border-subtle)] pt-3 text-xs">
-                    <div>
-                      <span className="font-semibold text-[var(--text-800)]">Subject: </span>
-                      <span className="text-[var(--text-700)]">{selectedTicket.subject}</span>
-                    </div>
-                    <div>
-                      <span className="font-semibold text-[var(--text-800)]">Details: </span>
-                      <span className="text-[var(--text-600)]">{selectedTicket.summary}</span>
-                    </div>
-                    <div>
-                      <span className="font-semibold text-[var(--text-800)]">SOP Reference: </span>
-                      <code className="rounded bg-[var(--surface-muted)] px-1.5 py-0.5 text-[11px] text-[var(--primary-700)]">
-                        {selectedTicket.sopReference}
-                      </code>
-                    </div>
-                  </div>
+                  <>
+                    <p className="mt-3 text-base font-medium leading-snug text-[var(--text-900)]">
+                      {selectedTicket.subject}
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--text-600)]">
+                      {selectedTicket.summary}
+                    </p>
+                  </>
                 )}
+                <dl className="mt-4 border-t-[1.5px] border-[var(--text-950)] text-sm">
+                  {[
+                    ['Category', selectedTicket?.category ?? selectedCall.category],
+                    ['Priority', selectedTicket?.priority],
+                    ['Customer', selectedTicket?.customerSegment],
+                    ['Resolution', selectedTicket?.resolutionStatus],
+                    ['Procedure', selectedTicket?.sopReference],
+                  ]
+                    .filter(([, value]) => value)
+                    .map(([label, value]) => (
+                      <div
+                        key={label}
+                        className="grid grid-cols-[6rem_1fr] gap-3 border-b border-[var(--border-subtle)] py-2"
+                      >
+                        <dt className="text-[var(--text-500)]">{label}</dt>
+                        <dd className="font-medium text-[var(--text-900)]">{value}</dd>
+                      </div>
+                    ))}
+                </dl>
               </div>
 
+              <div className="space-y-7">
               {/* Reviewer Comments Box */}
-              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-page)] p-4">
+              <div>
                 <div className="mb-2 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <MessageSquare className="h-4 w-4 text-[var(--primary-500)]" />
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-600)]">
-                      Reviewer Comments
+                    <h3 className="text-sm font-semibold text-[var(--text-950)]">
+                      Reviewer notes
                     </h3>
                   </div>
                   {selectedCall.reviewComment && (
@@ -561,11 +498,11 @@ export const LowScoreCallsPage: React.FC = () => {
                   )}
                 </div>
                 <textarea
-                  rows={3}
+                  rows={4}
                   value={commentDraft}
                   onChange={(e) => setCommentDraft(e.target.value)}
                   placeholder="Add quality control observations, coaching notes, or ticket discrepancy details..."
-                  className="w-full rounded-xl border border-[var(--border-default)] bg-[var(--surface-card)] p-3 text-xs text-[var(--text-900)] placeholder:text-[var(--text-400)] focus:border-[var(--primary-500)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-500)]/20"
+                  className="w-full rounded-xl border border-[var(--border-default)] bg-[var(--surface-page)] p-3 text-sm text-[var(--text-900)] placeholder:text-[var(--text-400)] focus:border-[var(--primary-500)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-500)]/20"
                 />
                 <div className="mt-2.5 flex justify-end">
                   <button
@@ -579,15 +516,12 @@ export const LowScoreCallsPage: React.FC = () => {
               </div>
 
               {/* E. Review Status Action */}
-              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-page)] p-4">
+              <div>
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-600)]">
-                      Quality Control Review Status
+                    <h3 className="text-sm font-semibold text-[var(--text-950)]">
+                      Review status
                     </h3>
-                    <p className="mt-0.5 text-xs text-[var(--text-500)]">
-                      Update the local review status for this flagged call.
-                    </p>
                   </div>
                   <ReviewStatusBadge status={selectedCall.reviewStatus ?? 'Pending Review'} />
                 </div>
@@ -611,6 +545,7 @@ export const LowScoreCallsPage: React.FC = () => {
                     );
                   })}
                 </div>
+              </div>
               </div>
             </div>
           </div>

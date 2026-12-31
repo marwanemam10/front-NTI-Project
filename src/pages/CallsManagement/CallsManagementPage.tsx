@@ -275,7 +275,7 @@ export const CallsManagementPage: React.FC = () => {
                     <td className="py-3 text-right">
                       <button
                         onClick={() => setActiveCall(call)}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--primary-500)] px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[var(--primary-600)]"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--primary-500)] px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[var(--primary-hover)]"
                       >
                         <Headphones className="h-3.5 w-3.5" />
                         Listen

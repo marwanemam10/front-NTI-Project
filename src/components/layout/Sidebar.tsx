@@ -63,7 +63,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             }`}
           >
             <div className="flex items-center gap-2.5 overflow-hidden">
-              <Logo className={`shrink-0 ${isCompact ? 'h-9 w-9' : 'h-12 w-auto'}`} />
+              <Logo variant="light" className={`shrink-0 ${isCompact ? 'h-9 w-9' : 'h-12 w-auto'}`} />
               {!isCompact && (
                 <span className="min-w-0 truncate text-[11px] font-medium leading-tight text-[var(--text-500)]">
                   Call Quality Ops
@@ -140,7 +140,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         <span
                           className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                             isActive
-                              ? 'bg-white/15 text-[var(--nav-active-fg)]'
+                              ? 'bg-[#340A0E] text-[#f2f2f2]'
                               : 'bg-[var(--danger-bg)] text-[var(--danger-fg)]'
                           }`}
                         >
@@ -174,7 +174,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <button
             onClick={onLogout}
             title={isCompact ? 'Logout' : undefined}
-            className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[var(--danger-fg)] transition-colors hover:bg-[var(--danger-bg)] ${
+            className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[var(--text-700)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-950)] ${
               isCompact ? 'justify-center' : ''
             }`}
           >

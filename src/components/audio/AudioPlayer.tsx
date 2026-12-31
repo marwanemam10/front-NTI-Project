@@ -1,17 +1,17 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Pause, Play, Volume2, VolumeX, Radio } from 'lucide-react';
+import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import type { Call } from '../../types';
-import { formatCallDate, formatDuration } from '../../utils/formatters';
-import { getDemoCallAudioUrl } from '../../utils/demoAudio';
+import { formatDuration } from '../../utils/formatters';
+import { getDemoCallAudio } from '../../utils/demoAudio';
 
 interface AudioPlayerProps {
   call: Call;
-  compact?: boolean;
 }
 
 const PLAYBACK_SPEEDS = [1, 1.25, 1.5, 2] as const;
 
-export const AudioPlayer: React.FC<AudioPlayerProps> = ({ call, compact = false }) => {
+/** Waveform player: agent above the centre line, customer below. Sits inside a .listening-room. */
+export const AudioPlayer: React.FC<AudioPlayerProps> = ({ call }) => {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -20,8 +20,8 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({ call, compact = false 
   const [isMuted, setIsMuted] = useState(false);
   const [playbackRate, setPlaybackRate] = useState<number>(1);
 
-  const audioUrl = useMemo(
-    () => getDemoCallAudioUrl(call.id, call.durationSeconds),
+  const { url: audioUrl, bars } = useMemo(
+    () => getDemoCallAudio(call.id, call.durationSeconds),
     [call.id, call.durationSeconds]
   );
 
@@ -76,7 +76,7 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({ call, compact = false 
   const progressPercent = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
 
   return (
-    <div className="rounded-xl border border-[var(--border-default)] bg-[var(--surface-muted)] p-4">
+    <div>
       <audio
         ref={audioRef}
         src={audioUrl}
@@ -88,31 +88,39 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({ call, compact = false 
         onEnded={() => setIsPlaying(false)}
       />
 
-      {/* Call metadata header */}
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="text-sm font-semibold text-[var(--text-900)]">{call.id}</span>
-            <span className="rounded-md bg-[var(--primary-100)] px-2 py-0.5 text-[11px] font-medium text-[var(--primary-700)]">
-              {call.category}
-            </span>
-          </div>
-          {!compact && (
-            <p className="mt-0.5 text-xs text-[var(--text-600)]">
-              {call.employeeName} ({call.employeeId}) • {formatCallDate(call.date)} • Recorded:{' '}
-              {formatDuration(call.durationSeconds)}
-            </p>
-          )}
+      <div className="grid grid-cols-[4.5rem_1fr] items-stretch gap-3">
+        <div className="flex flex-col justify-around py-3 text-xs">
+          <span className="text-[var(--lane-agent)]">Agent</span>
+          <span className="text-[var(--lane-customer)]">Customer</span>
         </div>
-        <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border-default)] bg-[var(--surface-card)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-600)]">
-          <Radio className="h-3 w-3 text-[var(--primary-500)]" />
-          Simulated Demo Audio Asset
-        </span>
-      </div>
-
-      {/* Timeline & Seek */}
-      <div className="mb-3">
-        <div className="relative flex items-center">
+        <div className="wave-seek relative h-32 rounded-lg">
+          <svg
+            viewBox={`0 0 ${bars.length * 4} 120`}
+            preserveAspectRatio="none"
+            className="h-full w-full"
+            aria-hidden="true"
+          >
+            <line x1="0" x2={bars.length * 4} y1="60" y2="60" stroke="var(--room-line)" strokeWidth="1" />
+            {bars.map((bar, i) => {
+              const height = Math.max(1.5, bar.level * 52);
+              const played = ((i + 0.5) / bars.length) * 100 <= progressPercent;
+              return (
+                <rect
+                  key={i}
+                  x={i * 4}
+                  y={bar.speaker === 'agent' ? 59 - height : 61}
+                  width="2.4"
+                  height={height}
+                  fill={bar.speaker === 'agent' ? 'var(--lane-agent)' : 'var(--lane-customer)'}
+                  opacity={played ? 1 : 0.42}
+                />
+              );
+            })}
+          </svg>
+          <span
+            className="pointer-events-none absolute inset-y-0 w-0.5 bg-[#f2f2f2]"
+            style={{ left: `${progressPercent}%` }}
+          />
           <input
             type="range"
             min={0}
@@ -120,37 +128,35 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({ call, compact = false 
             step={0.1}
             value={currentTime}
             onChange={handleSeek}
-            aria-label="Seek audio timeline"
-            className="h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-[var(--border-default)] accent-[var(--primary-500)]"
-            style={{
-              background: `linear-gradient(to right, var(--primary-500) ${progressPercent}%, var(--border-default) ${progressPercent}%)`,
-            }}
+            aria-label="Seek in the recording"
+            aria-valuetext={`${formatDuration(currentTime)} of ${formatDuration(duration)}`}
+            className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
           />
-        </div>
-        <div className="mt-1.5 flex items-center justify-between text-xs font-medium tabular-nums text-[var(--text-600)]">
-          <span>{formatDuration(currentTime)}</span>
-          <span>{formatDuration(duration)}</span>
         </div>
       </div>
 
       {/* Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={togglePlay}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--primary-500)] text-white shadow-sm transition-colors hover:bg-[var(--primary-600)]"
+            className="flex h-12 w-12 items-center justify-center rounded-full bg-[#f2f2f2] text-[#340a0e] transition-colors hover:bg-white"
             aria-label={isPlaying ? 'Pause call recording' : 'Play call recording'}
           >
             {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="ml-0.5 h-4 w-4" />}
           </button>
+
+          <span className="whitespace-nowrap font-mono text-sm tabular-nums">
+            {formatDuration(currentTime)} / {formatDuration(duration)}
+          </span>
 
           {/* Volume */}
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setIsMuted((m) => !m)}
-              className="rounded-lg p-1.5 text-[var(--text-600)] hover:bg-[var(--surface-card)] hover:text-[var(--text-900)]"
+              className="rounded-lg p-1.5 text-[var(--room-muted)] hover:bg-white/10 hover:text-white"
               aria-label={isMuted ? 'Unmute' : 'Mute'}
             >
               {isMuted || volume === 0 ? (
@@ -170,13 +176,13 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({ call, compact = false 
                 setVolume(Number(e.target.value));
               }}
               aria-label="Volume"
-              className="h-1.5 w-20 cursor-pointer appearance-none rounded-lg bg-[var(--border-default)] accent-[var(--primary-500)]"
+              className="h-1.5 w-20 cursor-pointer appearance-none rounded-lg bg-[#f2f2f2]/30 accent-[#f2f2f2]"
             />
           </div>
         </div>
 
         {/* Playback speed */}
-        <div className="flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-card)] p-0.5">
+        <div className="flex items-center gap-1 rounded-lg border border-[var(--room-line)] p-0.5">
           {PLAYBACK_SPEEDS.map((speed) => (
             <button
               key={speed}
@@ -184,8 +190,8 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({ call, compact = false 
               onClick={() => setPlaybackRate(speed)}
               className={`rounded-md px-2 py-1 text-xs font-medium transition-colors ${
                 playbackRate === speed
-                  ? 'bg-[var(--primary-500)] text-white'
-                  : 'text-[var(--text-600)] hover:text-[var(--text-900)]'
+                  ? 'bg-[#f2f2f2] text-[#340a0e]'
+                  : 'text-[var(--room-muted)] hover:text-white'
               }`}
             >
               {speed}x
@@ -193,6 +199,9 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({ call, compact = false 
           ))}
         </div>
       </div>
+      <p className="mt-4 text-xs text-[var(--room-muted)]">
+        Demo audio: a generated tone stands in for the recording.
+      </p>
     </div>
   );
 };
